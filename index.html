@@ -1,0 +1,1948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>PropGrandeur Workforce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --forest:#102B25; --forest2:#1A3F34; --emerald:#1E7F5C; --emerald-bright:#25A374;
+  --gold:#D8B875; --gold-deep:#8A6D2F; --gold-soft:#F7EFDA;
+  --ivory:#F5F3ED;
+  --bg:#F2F2F7; --card:#FFFFFF; --ink:#202A25; --ink2:#3C4741; --muted:#66736D; --faint:#9AA69E;
+  --line:rgba(16,43,37,.08); --line2:rgba(16,43,37,.05);
+  --red:#C93A2B; --red-soft:#FDECEA; --amber:#9A6B12; --amber-soft:#FBF1D7;
+  --blue:#2563C9; --blue-soft:#E8EFFC; --green-soft:#E2F2EA; --violet:#6D4FA1; --violet-soft:#EFEAF8;
+  --ease:cubic-bezier(.32,.72,.24,1); --spring:cubic-bezier(.34,1.4,.4,1);
+  --shadow-card:0 1px 2px rgba(16,43,37,.04),0 10px 26px -14px rgba(16,43,37,.14);
+  --shadow-pop:0 24px 60px -18px rgba(0,0,0,.38);
+  --r-card:22px; --r-btn:16px; --r-inp:14px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;
+  --tab-bg:rgba(250,250,249,.85);
+}
+[data-os="android"]{
+  --font:'Roboto','Inter',system-ui,sans-serif;
+  --r-card:16px; --r-btn:99px; --r-inp:12px;
+  --bg:#F7F5EF; --tab-bg:#FFFFFF;
+  --shadow-card:0 1px 3px rgba(16,43,37,.07),0 4px 14px -6px rgba(16,43,37,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:var(--font);background:#0A0F0D;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:active{transform:scale(.97)}
+input,select,textarea{font-family:inherit;color:var(--ink)}
+h1,h2,h3,h4,p{margin:0}
+::selection{background:var(--emerald);color:#fff}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* ---------- Stage & device ---------- */
+.stage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px;background:
+  radial-gradient(700px 420px at 18% 8%,rgba(37,163,116,.20),transparent 60%),
+  radial-gradient(640px 420px at 84% 88%,rgba(216,184,117,.15),transparent 60%),
+  linear-gradient(160deg,#0D1512,#070A09)}
+.stage-top{display:flex;flex-direction:column;align-items:center;gap:10px}
+.stage-note{color:rgba(255,255,255,.55);font-size:12.5px;font-weight:500;text-align:center;max-width:420px;line-height:1.55}
+.stage-note b{color:rgba(255,255,255,.9);font-weight:600}
+.os-switch{display:flex;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:3px;backdrop-filter:blur(8px)}
+.os-switch button{display:flex;align-items:center;gap:7px;height:34px;padding:0 18px;border-radius:99px;font-size:13px;font-weight:600;color:rgba(255,255,255,.65);transition:all .22s var(--ease)}
+.os-switch button svg{width:15px;height:15px}
+.os-switch button.on{background:#fff;color:var(--forest);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.device{width:393px;height:min(852px,calc(100dvh - 168px));min-height:540px;background:#000;border-radius:56px;padding:11px;box-shadow:0 0 0 1.5px #2C3330,0 0 0 4px #101413,0 50px 110px -30px rgba(0,0,0,.85),0 30px 50px -20px rgba(0,0,0,.6);flex:none;position:relative;transition:border-radius .35s var(--ease)}
+.device::before{content:"";position:absolute;right:-3.5px;top:210px;width:3px;height:92px;border-radius:3px;background:#2C3330}
+.device::after{content:"";position:absolute;left:-3.5px;top:180px;width:3px;height:56px;border-radius:3px;background:#2C3330;box-shadow:0 72px 0 #2C3330}
+[data-os="android"] .device{border-radius:40px}
+.punch{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:#0A0F0D;box-shadow:inset 0 0 2px 1px rgba(90,140,255,.45);z-index:35;display:none}
+[data-os="android"] .punch{display:block}
+.screen{position:relative;height:100%;border-radius:46px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;transition:border-radius .35s var(--ease)}
+[data-os="android"] .screen{border-radius:31px}
+@media(max-width:480px){
+  .stage{padding:0;background:var(--bg);gap:0}
+  .stage-note{display:none}
+  .stage-top{position:absolute;top:calc(6px + env(safe-area-inset-top));right:10px;z-index:200}
+  .os-switch{background:rgba(16,43,37,.82);border-color:rgba(255,255,255,.18);padding:2px}
+  .os-switch button{height:28px;padding:0 11px;font-size:11.5px}
+  .os-switch button svg{display:none}
+  .device{width:100%;height:100dvh;min-height:0;border-radius:0;padding:0;box-shadow:none}
+  .device::before,.device::after{display:none}
+  .screen{border-radius:0}
+  [data-os="android"] .screen{border-radius:0}
+  .punch{display:none!important}
+}
+
+/* ---------- Status bar ---------- */
+.statusbar{flex:none;height:52px;padding:14px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:30}
+.statusbar .time{font-size:15px;font-weight:700;letter-spacing:-.01em;width:64px;font-variant-numeric:tabular-nums}
+.statusbar .sicons{display:flex;align-items:center;gap:6px;width:64px;justify-content:flex-end;color:var(--ink)}
+.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:112px;height:30px;background:#000;border-radius:99px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px}
+.island i{width:9px;height:9px;border-radius:50%;background:#1C2A44;box-shadow:inset 0 0 2px 1px rgba(90,140,255,.5)}
+.sb-android{display:none}
+[data-os="android"] .island{display:none}
+[data-os="android"] .sb-ios{display:none}
+[data-os="android"] .sb-android{display:flex}
+[data-os="android"] .statusbar{height:40px;padding:12px 20px 0}
+[data-os="android"] .statusbar .time{font-size:13.5px;font-weight:500}
+@media(max-width:480px){.island{display:none}.statusbar{padding-top:10px;height:44px}[data-os="android"] .statusbar{height:38px}}
+
+/* ---------- Scroll & pages ---------- */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative;min-height:0}
+.scroll::-webkit-scrollbar{display:none}
+.page{display:none;padding:2px 20px 118px;animation:pageIn .36s var(--ease)}
+.page.on{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.large-title{font-size:32px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.08}
+[data-os="android"] .large-title{font-size:25px;font-weight:700;letter-spacing:-.01em}
+.page-sub{font-size:13.5px;color:var(--muted);font-weight:500;margin-top:5px;line-height:1.45}
+.sec-label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:26px 2px 10px}
+[data-os="android"] .sec-label{letter-spacing:.06em;color:var(--emerald)}
+.card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);border:1px solid var(--line2)}
+.press{transition:transform .16s var(--ease)}
+.press:active{transform:scale(.98)}
+.route-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;color:var(--faint);letter-spacing:-.01em}
+
+/* top app bar for pushed screens */
+.appbar{display:flex;align-items:center;gap:4px;margin:0 -8px 2px;min-height:44px}
+.appbar .ttl{flex:1;min-width:0;font-size:16.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+[data-os="android"] .appbar .ttl{text-align:left;font-size:19px;font-weight:500;margin-left:4px}
+.back-btn{display:flex;align-items:center;gap:1px;color:var(--emerald);font-size:15.5px;font-weight:500;padding:8px 6px;border-radius:10px;flex:none}
+.back-btn svg{width:19px;height:19px}
+[data-os="android"] .back-btn{color:var(--ink)}
+[data-os="android"] .back-btn .bl{display:none}
+.bar-act{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink2);flex:none}
+.bar-act svg{width:20px;height:20px}
+
+/* header row */
+.head-row{display:flex;align-items:center;gap:12px;padding:6px 0 2px}
+.head-row .grow{flex:1;min-width:0}
+.greet{font-size:13px;font-weight:600;color:var(--emerald)}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line2);box-shadow:var(--shadow-card);display:flex;align-items:center;justify-content:center;position:relative;flex:none;transition:transform .16s var(--ease)}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red);border:1.5px solid #fff}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex:none;letter-spacing:.01em}
+[data-os="android"] .av{border-radius:38%}
+
+/* search */
+.searchbar{display:flex;align-items:center;gap:8px;background:rgba(118,128,122,.13);border-radius:12px;padding:0 12px;height:40px;margin-top:14px;color:var(--muted)}
+[data-os="android"] .searchbar{border-radius:99px;background:#EAE7DC;height:46px;padding:0 16px}
+.searchbar svg{width:16px;height:16px;flex:none}
+.searchbar input{flex:1;border:none;background:none;outline:none;font-size:15px;min-width:0}
+.searchbar input::placeholder{color:#98A29B}
+
+/* hero */
+.hero{margin-top:16px;border-radius:calc(var(--r-card) + 6px);padding:22px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(145deg,#1A3F34 0%,var(--forest) 58%,#081711 100%);box-shadow:0 22px 38px -16px rgba(16,43,37,.5)}
+.hero::before{content:"";position:absolute;right:-56px;top:-56px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(216,184,117,.4)}
+.hero::after{content:"";position:absolute;right:-18px;top:-18px;width:114px;height:114px;border-radius:50%;border:1px solid rgba(216,184,117,.22)}
+.hero .kicker{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:7px}
+.hero .kicker i{width:7px;height:7px;border-radius:50%;background:#3ED598;box-shadow:0 0 0 4px rgba(62,213,152,.18);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(62,213,152,.22)}50%{box-shadow:0 0 0 6px rgba(62,213,152,.05)}}
+.hero .clock{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:12px 0 3px;font-variant-numeric:tabular-nums}
+[data-os="android"] .hero .clock{font-weight:700}
+.hero .hsub{font-size:13px;color:rgba(255,255,255,.66);font-weight:500;line-height:1.45}
+.hero-btn{margin-top:18px;width:100%;height:52px;border-radius:var(--r-btn);background:var(--gold);color:#231A06;font-size:15.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:1;box-shadow:0 10px 22px -8px rgba(216,184,117,.6);transition:transform .16s var(--ease)}
+.hero-btn.out{background:#fff;color:var(--forest)}
+.hero-meta{display:flex;margin-top:16px;position:relative;z-index:1}
+.hero-meta div{flex:1;text-align:center}
+.hero-meta div+div{border-left:1px solid rgba(255,255,255,.12)}
+.hero-meta b{display:block;font-size:15px;font-weight:700}
+.hero-meta span{font-size:10.5px;color:rgba(255,255,255,.55);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* KPI tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{background:#fff;border-radius:var(--r-card);padding:16px;box-shadow:var(--shadow-card);border:1px solid var(--line2);text-align:left;width:100%;transition:transform .16s var(--ease)}
+.tile:active{transform:scale(.97)}
+.tile .tic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+[data-os="android"] .tile .tic{border-radius:50%}
+.tile .tic svg{width:17px;height:17px}
+.tile b{font-size:24px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1.05}
+.tile span{font-size:12px;color:var(--muted);font-weight:500;display:block;margin-top:3px;line-height:1.35}
+.tile em{font-style:normal;font-size:11px;font-weight:700;display:inline-block;margin-top:7px}
+.up{color:var(--emerald)} .warn{color:var(--amber)} .bad{color:var(--red)}
+
+/* grouped list */
+.group{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow-card);border:1px solid var(--line2);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;width:100%;text-align:left;position:relative;transition:background .12s}
+.row+.row::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:var(--line2)}
+.row:active{background:#F4F5F1}
+.row .grow{flex:1;min-width:0}
+.row .t1{font-size:14.5px;font-weight:600;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t2{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t2.wrap{white-space:normal;line-height:1.45}
+.chev{color:#C4CBC6;flex:none;display:flex}
+.chev svg{width:16px;height:16px}
+.row-ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+[data-os="android"] .row-ic{border-radius:50%}
+.row-ic svg{width:16px;height:16px}
+.scr-num{width:34px;height:34px;border-radius:10px;background:var(--ivory);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:var(--forest);flex:none}
+.pill-btn{height:30px;padding:0 13px;border-radius:99px;font-size:12.5px;font-weight:700;flex:none;transition:transform .15s var(--ease)}
+.pill-btn.ok{background:var(--emerald);color:#fff}
+.pill-btn.no{background:rgba(118,128,122,.13);color:var(--ink2)}
+.pill-btn.gold{background:var(--gold);color:#231A06}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.badge::before{content:"";width:5.5px;height:5.5px;border-radius:50%;background:currentColor}
+.badge.plain::before{display:none}
+.badge.green{background:var(--green-soft);color:var(--emerald)}
+.badge.grey{background:rgba(118,128,122,.13);color:var(--ink2)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.blue{background:var(--blue-soft);color:var(--blue)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-deep)}
+.badge.violet{background:var(--violet-soft);color:var(--violet)}
+
+/* week chart */
+.week{display:flex;align-items:flex-end;gap:8px;height:96px;padding:16px 16px 0}
+.week .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.week .bar{width:100%;max-width:30px;border-radius:8px;background:var(--emerald);height:0;transition:height .9s var(--ease)}
+.week .dl{font-size:10.5px;font-weight:600;color:var(--faint)}
+.week .dv{font-size:11px;font-weight:700;color:var(--ink)}
+
+/* segmented */
+.seg{display:flex;background:rgba(118,128,122,.14);border-radius:11px;padding:2.5px;margin-top:14px;gap:1px}
+[data-os="android"] .seg{background:#EAE7DC;border-radius:99px;padding:3px}
+.seg button{flex:1;height:30px;border-radius:8.5px;font-size:12.5px;font-weight:600;color:var(--ink2);transition:all .2s var(--ease);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+[data-os="android"] .seg button{border-radius:99px;height:32px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 7px rgba(0,0,0,.13),0 0 1px rgba(0,0,0,.06)}
+[data-os="android"] .seg button.on{background:var(--forest);color:#fff;box-shadow:none}
+.seg.scrollx{overflow-x:auto;scrollbar-width:none}
+.seg.scrollx::-webkit-scrollbar{display:none}
+.seg.scrollx button{flex:none;padding:0 13px}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:6px 12px 14px;text-align:center}
+.cal .hd{font-size:10px;font-weight:700;color:var(--faint);letter-spacing:.05em;padding:6px 0}
+.cal .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:13px;font-weight:600;color:var(--ink2);position:relative;border:none;background:none;width:100%}
+.cal .d.p{color:var(--emerald)} .cal .d.p::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--emerald)}
+.cal .d.a{color:var(--red)} .cal .d.a::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--red)}
+.cal .d.l{color:var(--amber)} .cal .d.l::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.cal .d.hf{color:var(--blue)} .cal .d.hf::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.cal .d.off{color:#C9CFCB;font-weight:500}
+.cal .d.today{background:var(--forest);color:#fff;font-weight:700}
+.cal .d.today::after{background:var(--gold)}
+.cal .d.sel{box-shadow:0 0 0 2px var(--gold)}
+
+/* task card */
+.task{background:#fff;border-radius:var(--r-card);padding:15px 16px;box-shadow:var(--shadow-card);border:1px solid var(--line2);margin-bottom:11px;width:100%;text-align:left;transition:transform .16s var(--ease)}
+.task:active{transform:scale(.98)}
+.task .tt{font-size:14.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
+.task .tm{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.task .foot{display:flex;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap}
+
+/* tab bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;z-index:40;background:var(--tab-bg);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border-top:1px solid rgba(16,43,37,.08);padding:8px 10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}
+[data-os="android"] .tabbar{backdrop-filter:none;-webkit-backdrop-filter:none;border-top:none;box-shadow:0 -2px 14px rgba(16,43,37,.07);padding-top:6px}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:#9AA39D;padding:4px 0 2px;border-radius:12px;transition:color .18s;position:relative}
+.tabbar button .ti{display:flex;align-items:center;justify-content:center;border-radius:99px;transition:all .22s var(--ease);padding:2px 0}
+.tabbar button svg{width:23px;height:23px}
+.tabbar button.on{color:var(--emerald)}
+[data-os="android"] .tabbar button.on{color:var(--forest)}
+[data-os="android"] .tabbar button.on .ti{background:var(--green-soft);padding:2px 16px}
+.tabbar button .tb-dot{position:absolute;top:0;right:calc(50% - 19px);min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;z-index:2}
+.home-ind{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:120px;height:4px;border-radius:99px;background:rgba(16,43,37,.28);z-index:41;pointer-events:none}
+[data-os="android"] .home-ind{width:104px;background:rgba(16,43,37,.35)}
+
+/* FAB (Android) */
+.fab{position:absolute;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:16px;background:var(--forest);color:var(--gold);display:none;align-items:center;justify-content:center;box-shadow:0 12px 26px -8px rgba(16,43,37,.55);transition:transform .16s var(--ease)}
+.fab svg{width:24px;height:24px}
+[data-os="android"] .fab.show{display:flex}
+
+/* sheet */
+.sheet-wrap{position:absolute;inset:0;z-index:60;display:none}
+.sheet-wrap.open{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(5,10,8,.42);backdrop-filter:blur(2px);animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;scrollbar-width:none;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 20px calc(26px + env(safe-area-inset-bottom));animation:sheetUp .42s var(--spring);box-shadow:var(--shadow-pop)}
+[data-os="android"] .sheet{border-radius:24px 24px 0 0}
+.sheet::-webkit-scrollbar{display:none}
+@keyframes sheetUp{from{transform:translateY(56px);opacity:.6}to{transform:none;opacity:1}}
+.grab{width:38px;height:5px;border-radius:99px;background:rgba(16,43,37,.18);margin:2px auto 16px}
+.sheet h3{font-size:21px;font-weight:800;letter-spacing:-.025em}
+.sheet .sub{font-size:13px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.45}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.kv:last-child{border-bottom:none}
+.kv span{color:var(--muted);font-weight:500;flex:none}
+.kv b{font-weight:600;text-align:right;letter-spacing:-.01em}
+
+/* forms */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:0 0 7px 4px}
+[data-os="android"] .field label{color:var(--emerald)}
+.field .inp{width:100%;height:50px;border-radius:var(--r-inp);background:#fff;padding:0 15px;font-size:15.5px;box-shadow:var(--shadow-card);border:1px solid var(--line2);outline:none;transition:box-shadow .15s,border-color .15s}
+.field textarea.inp{height:auto;padding:12px 15px;resize:vertical;min-height:76px;line-height:1.5}
+.field .inp:focus{border-color:var(--emerald);box-shadow:0 0 0 3.5px rgba(30,127,92,.15)}
+.field .inp.err{border-color:var(--red);box-shadow:0 0 0 3.5px rgba(201,58,43,.13)}
+.field .hint{font-size:12px;color:var(--muted);font-weight:500;margin:6px 0 0 4px;line-height:1.45}
+.btn-big{width:100%;height:52px;border-radius:var(--r-btn);font-size:15.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s var(--ease)}
+.btn-forest{background:var(--forest);color:#fff;box-shadow:0 12px 24px -10px rgba(16,43,37,.5)}
+.btn-emerald{background:var(--emerald);color:#fff;box-shadow:0 12px 24px -10px rgba(30,127,92,.55)}
+.btn-gold{background:var(--gold);color:#231A06;box-shadow:0 12px 24px -10px rgba(216,184,117,.6)}
+.btn-soft{background:rgba(118,128,122,.13);color:var(--ink)}
+.btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-row{display:flex;gap:10px}
+.btn-row .btn-big{flex:1}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.alert{display:none;gap:9px;padding:12px 14px;border-radius:14px;font-size:13px;font-weight:600;margin-bottom:16px;align-items:flex-start;line-height:1.45}
+.alert.show{display:flex}
+.alert.red{background:var(--red-soft);color:#8F2D1F}
+.alert.amber{background:var(--amber-soft);color:#7A5510}
+.alert.green{background:var(--green-soft);color:var(--emerald)}
+.err-msg{display:none;font-size:12px;color:var(--red);font-weight:600;margin:6px 0 0 4px}
+.err-msg.show{display:block}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--faint);border-radius:10px}
+.eye svg{width:19px;height:19px}
+.inp-wrap{position:relative}
+.inp-wrap .inp{padding-right:48px}
+.remember{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2);font-weight:500}
+.remember input{width:18px;height:18px;accent-color:var(--emerald)}
+
+/* toggle switch */
+.tgl{position:relative;width:48px;height:28px;flex:none;border-radius:99px;background:rgba(118,128,122,.3);transition:background .2s;padding:0}
+.tgl::after{content:"";position:absolute;top:2.5px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .22s var(--spring)}
+.tgl.on{background:var(--emerald)}
+.tgl.on::after{transform:translateX(19px)}
+[data-os="android"] .tgl{width:46px;height:26px;background:#D8D2C2;border:1.5px solid #B9B29C}
+[data-os="android"] .tgl::after{width:17px;height:17px;top:3px;left:4px;background:#7A7563;box-shadow:none}
+[data-os="android"] .tgl.on{background:var(--emerald);border-color:var(--emerald)}
+[data-os="android"] .tgl.on::after{transform:translateX(19px);background:#fff;width:19px;height:19px;top:2px}
+
+/* radio / check rows */
+.pick{display:flex;align-items:center;gap:12px;padding:13px 16px;width:100%;text-align:left}
+.pick .rad{width:21px;height:21px;border-radius:50%;border:2px solid #C3CBC5;flex:none;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.pick.sel .rad{border-color:var(--emerald)}
+.pick.sel .rad::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--emerald)}
+.pick .chk{width:22px;height:22px;border-radius:7px;border:2px solid #C3CBC5;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;transition:all .15s}
+.pick .chk svg{width:13px;height:13px;opacity:0}
+.pick.sel .chk{background:var(--emerald);border-color:var(--emerald)}
+.pick.sel .chk svg{opacity:1}
+
+/* progress + bars */
+.progress{height:7px;background:rgba(118,128,122,.15);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--emerald);border-radius:99px;width:0;transition:width 1s var(--ease)}
+.progress i.gold{background:var(--gold)} .progress i.red{background:var(--red)} .progress i.blue{background:var(--blue)}
+.bar-row{margin-bottom:14px}
+.bar-row:last-child{margin-bottom:2px}
+.bar-row .br-top{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:7px;gap:10px}
+.bar-row .br-top span:first-child{font-weight:500;color:var(--ink2)}
+
+/* timeline */
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-it{position:relative;padding:0 0 16px}
+.tl-it:last-child{padding-bottom:2px}
+.tl-it::before{content:"";position:absolute;left:-20.5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--emerald);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.tl-it .tt1{font-size:13.5px;font-weight:600}
+.tl-it .tt2{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;line-height:1.45}
+
+/* toast */
+#toast{position:absolute;top:56px;left:50%;transform:translate(-50%,-16px) scale(.94);z-index:90;background:#0B1512;color:#fff;font-size:13.5px;font-weight:600;padding:11px 17px;border-radius:99px;display:flex;gap:8px;align-items:center;box-shadow:0 16px 34px -10px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .38s var(--spring);max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-os="android"] #toast{top:auto;bottom:104px;border-radius:12px;background:#26332D}
+#toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#toast svg{width:16px;height:16px;color:#3ED598;flex:none}
+
+/* auth */
+#authView{flex:1;display:none;flex-direction:column;padding:8px 26px calc(30px + env(safe-area-inset-bottom));overflow-y:auto;scrollbar-width:none;min-height:0}
+#authView::-webkit-scrollbar{display:none}
+#authView.on{display:flex}
+.auth-logo{width:60px;height:60px;border-radius:18px;background:linear-gradient(145deg,var(--forest2),var(--forest));display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:21px;font-weight:800;letter-spacing:-.02em;box-shadow:0 16px 30px -10px rgba(16,43,37,.45);margin-top:22px;flex:none}
+[data-os="android"] .auth-logo{border-radius:16px}
+.auth-h{font-size:31px;font-weight:800;letter-spacing:-.035em;line-height:1.12;margin-top:22px}
+[data-os="android"] .auth-h{font-size:27px;font-weight:700;letter-spacing:-.01em}
+.auth-h em{font-style:normal;color:var(--emerald)}
+.auth-p{font-size:14.5px;color:var(--muted);font-weight:500;line-height:1.55;margin-top:9px}
+.auth-form{margin-top:26px}
+.auth-links{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 18px;font-size:13.5px}
+.auth-links a{color:var(--emerald);font-weight:600;text-decoration:none}
+.bio-btn{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink2);font-size:12px;font-weight:600;width:100%;padding:10px;border-radius:16px}
+.bio-btn svg{width:34px;height:34px;color:var(--forest)}
+.auth-foot{margin-top:auto;padding-top:22px;text-align:center;font-size:12px;color:var(--faint);font-weight:500;line-height:1.6}
+.empty-note{text-align:center;padding:28px 16px;color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.5}
+.success-hero{text-align:center;padding:26px 10px 6px}
+.success-hero .ring{width:76px;height:76px;border-radius:50%;background:var(--green-soft);color:var(--emerald);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;animation:pop .5s var(--spring)}
+.success-hero .ring svg{width:36px;height:36px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.success-hero h3{font-size:22px;font-weight:800;letter-spacing:-.025em}
+.success-hero p{font-size:13.5px;color:var(--muted);font-weight:500;margin-top:6px;line-height:1.55}
+.strength{display:flex;gap:5px;margin-top:8px}
+.strength i{flex:1;height:5px;border-radius:99px;background:rgba(118,128,122,.2)}
+.strength i.f1{background:var(--red)} .strength i.f2{background:var(--amber)} .strength i.f3{background:var(--emerald)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body data-os="ios">
+<div class="stage">
+  <div class="stage-top">
+    <div class="os-switch" role="tablist" aria-label="Platform style">
+      <button id="os-ios" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.56-3.17 1.58-3.25-.03-.01-3.04-1.17-3.07-4.6ZM14.16 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64Z"/></svg>iOS</button>
+      <button id="os-android"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.6 11.6 0 0 0-8.84 0L6.22 5.92a.38.38 0 0 0-.66.38L7.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>Android</button>
+    </div>
+    <p class="stage-note"><b>PropGrandeur Workforce</b> — all 69 screens from the design document, built phone-first. Switch between the iOS and Android looks above; screens and features stay the same.</p>
+  </div>
+  <div class="device">
+    <span class="punch"></span>
+    <div class="screen">
+
+      <div class="statusbar">
+        <span class="time" id="sb-time">9:41</span>
+        <div class="island"><i></i></div>
+        <span class="sicons sb-ios">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.9a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM8 6.2c1.6 0 3 .62 4.1 1.64l-1.42 1.46A4.15 4.15 0 0 0 8 8.55c-1.02 0-1.96.28-2.68.75L3.9 7.84A5.8 5.8 0 0 1 8 6.2ZM8 1.6c2.74 0 5.24 1.12 7.04 2.92l-1.42 1.44A8.05 8.05 0 0 0 8 3.68c-2.16 0-4.13.85-5.62 2.28L.96 4.52A10.03 10.03 0 0 1 8 1.6Z" transform="scale(.88)"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".5"/></svg>
+        </span>
+        <span class="sicons sb-android">
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.9a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM8 6.2c1.6 0 3 .62 4.1 1.64l-1.42 1.46A4.15 4.15 0 0 0 8 8.55c-1.02 0-1.96.28-2.68.75L3.9 7.84A5.8 5.8 0 0 1 8 6.2ZM8 1.6c2.74 0 5.24 1.12 7.04 2.92l-1.42 1.44A8.05 8.05 0 0 0 8 3.68c-2.16 0-4.13.85-5.62 2.28L.96 4.52A10.03 10.03 0 0 1 8 1.6Z" transform="scale(.88)"/></svg>
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="22" height="11" viewBox="0 0 24 12" fill="currentColor"><path d="M2 2a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2Zm18 3.5v1a2.5 2.5 0 0 0 0-1Z" opacity=".9"/></svg>
+        </span>
+      </div>
+
+      <!-- AUTH (Screen 01) -->
+      <div id="authView" class="on">
+        <div class="auth-logo">PG</div>
+        <h1 class="auth-h">Your workforce,<br /><em>beautifully</em> in hand.</h1>
+        <p class="auth-p">All 69 screens of PropGrandeur Workforce — people, attendance, tasks, leave, payroll and more — designed for the phone first.</p>
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="alert red" id="login-error"><span>Incorrect email or password. Check your details and try again.</span></div>
+          <div class="field">
+            <label for="login-email">Work email</label>
+            <input class="inp" id="login-email" type="email" inputmode="email" autocomplete="email" value="admin@propgrandeur.in" placeholder="you@propgrandeur.in" />
+            <p class="err-msg" id="login-email-err">Enter a valid work email.</p>
+          </div>
+          <div class="field">
+            <label for="login-pass">Password</label>
+            <div class="inp-wrap">
+              <input class="inp" id="login-pass" type="password" autocomplete="current-password" value="workforce" placeholder="Your password" />
+              <button type="button" class="eye" id="eye-btn" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p class="err-msg" id="login-pass-err">Password must be at least 6 characters.</p>
+          </div>
+          <div class="auth-links">
+            <label class="remember"><input type="checkbox" checked /> Remember me</label>
+            <a href="#" data-nav="forgot">Forgot password?</a>
+          </div>
+          <button class="btn-big btn-forest" type="submit" id="login-btn">Sign In</button>
+          <button type="button" class="bio-btn" id="bio-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 8v3M16 8v3M8 16c.7.8 2.1 1.3 4 1.3s3.3-.5 4-1.3M12 8v4.2l1.2 1"/></svg>
+            <span id="bio-label">Use Face ID</span>
+          </button>
+          <div style="display:flex;gap:10px;margin-top:6px">
+            <button type="button" class="btn-big btn-line" style="height:46px;font-size:13.5px;flex:1" data-nav="activate">Activate account</button>
+            <button type="button" class="btn-big btn-line" style="height:46px;font-size:13.5px;flex:1" data-nav="unauthorized">Access denied demo</button>
+          </div>
+        </form>
+        <p class="auth-foot">PropGrandeur Workforce · Vasai, Maharashtra<br />Protected by company IT &amp; data policy</p>
+      </div>
+
+      <!-- APP -->
+      <div id="appView" style="display:none;flex:1;flex-direction:column;min-height:0;position:relative">
+        <div class="scroll" id="scrollArea"><div id="view"></div></div>
+        <button class="fab" id="fab" aria-label="Primary action"></button>
+        <nav class="tabbar" id="tabbar"></nav>
+        <div class="home-ind"></div>
+      </div>
+
+      <div class="sheet-wrap" id="sheet-wrap">
+        <div class="sheet-bg" id="sheet-bg"></div>
+        <div class="sheet" id="sheet-box"></div>
+      </div>
+
+      <div id="toast" role="status"></div>
+
+    </div>
+  </div>
+</div>
+<script>
+/* ================= Icons ================= */
+function ic(p, fill){ return '<svg viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="'+(fill?'none':'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'; }
+var IC = {
+  check: ic('<path d="M20 6 9 17l-5-5"/>'),
+  chev: '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
+  home: ic('<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/>'),
+  users: ic('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/>'),
+  clock: ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  tasks: ic('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/>'),
+  grid: ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+  cal: ic('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  wallet: ic('<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>'),
+  chart: ic('<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>'),
+  target: ic('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
+  building: ic('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/>'),
+  brief: ic('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>'),
+  sitemap: ic('<rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>'),
+  gear: ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
+  shield: ic('<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/>'),
+  bell: ic('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+  help: ic('<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'),
+  file: ic('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>'),
+  key: ic('<circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M15 8l3 3"/>'),
+  lock: ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  mail: ic('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'),
+  phone: ic('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>'),
+  pin: ic('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
+  plus: ic('<path d="M12 5v14M5 12h14"/>'),
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+  search: ic('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'),
+  sliders: ic('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
+  logout: ic('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
+  send: ic('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'),
+  star: ic('<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/>'),
+  board: ic('<rect x="3" y="3" width="5.5" height="18" rx="1.5"/><rect x="9.75" y="3" width="5.5" height="12" rx="1.5"/><rect x="16.5" y="3" width="5.5" height="15" rx="1.5"/>'),
+  report: ic('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 15l2.5-3 2 2L16 10"/>'),
+  refresh: ic('<path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/>'),
+  eye: ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'),
+  alert: ic('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01"/>')
+};
+
+/* ================= Data ================= */
+var AVCOLORS = ['#1E7F5C','#2563C9','#9A6B12','#6D4FA1','#B0503C','#0E7490','#102B25','#C2703D'];
+function avColor(name){ var s=0; for (var i=0;i<name.length;i++) s+=name.charCodeAt(i); return AVCOLORS[s%AVCOLORS.length]; }
+function initials(n){ return n.split(' ').map(function(w){return w[0];}).slice(0,2).join('').toUpperCase(); }
+function avatar(name,size){ return '<span class="av" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.36)+'px;background:'+avColor(name)+'">'+initials(name)+'</span>'; }
+var BMAP = {'Active':'green','Present':'green','Approved':'green','Completed':'green','Published':'green','On time':'green','Verified':'green','Probation':'blue','Submitted':'blue','In Progress':'blue','In Review':'amber','Pending':'amber','On leave':'amber','Late':'amber','Half day':'blue','To Do':'grey','Absent':'red','Rejected':'red','Overdue':'red','Inactive':'grey','Draft':'grey','Clarification':'violet','Returned':'violet','On Hold':'grey'};
+function badge(s){ return '<span class="badge '+(BMAP[s]||'grey')+'">'+s+'</span>'; }
+function priBadge(p){ return p==='High'?'<span class="badge red plain">High</span>':p==='Medium'?'<span class="badge amber plain">Medium</span>':'<span class="badge grey plain">Low</span>'; }
+
+var DEPTS = ['Sales','Operations','Marketing','Finance','Technology','Human Resources'];
+var EMP = [
+  {id:'PG-001',name:'Aarav Mehta',role:'Senior Sales Manager',dept:'Sales',status:'Active',att:'Present',join:'12 Mar 2022',phone:'+91 98200 41123',email:'aarav.mehta@propgrandeur.in',loc:'Vasai HQ',mgr:'Prince Kumar',type:'Full-time',blood:'B+',addr:'Vasai West, Mumbai'},
+  {id:'PG-002',name:'Priya Sharma',role:'Operations Manager',dept:'Operations',status:'Active',att:'Present',join:'05 Jul 2022',phone:'+91 98111 20847',email:'priya.sharma@propgrandeur.in',loc:'Vasai HQ',mgr:'Prince Kumar',type:'Full-time',blood:'O+',addr:'Virar East'},
+  {id:'PG-003',name:'Rohan Verma',role:'Digital Marketer',dept:'Marketing',status:'Active',att:'Late',join:'18 Jan 2023',phone:'+91 99300 78124',email:'rohan.verma@propgrandeur.in',loc:'Remote',mgr:'Ananya Gupta',type:'Full-time',blood:'A+',addr:'Nalasopara West'},
+  {id:'PG-004',name:'Sneha Iyer',role:'Accountant',dept:'Finance',status:'Active',att:'Present',join:'02 Sep 2022',phone:'+91 98220 34561',email:'sneha.iyer@propgrandeur.in',loc:'Vasai HQ',mgr:'Kabir Malhotra',type:'Full-time',blood:'AB+',addr:'Vasai East'},
+  {id:'PG-005',name:'Vikram Nair',role:'Frontend Developer',dept:'Technology',status:'On leave',att:'On leave',join:'21 Nov 2022',phone:'+91 97420 11890',email:'vikram.nair@propgrandeur.in',loc:'Hybrid',mgr:'Ananya Gupta',type:'Full-time',blood:'O-',addr:'Borivali West'},
+  {id:'PG-006',name:'Ananya Gupta',role:'HR Executive',dept:'Human Resources',status:'Active',att:'Present',join:'09 May 2023',phone:'+91 98190 55231',email:'ananya.gupta@propgrandeur.in',loc:'Vasai HQ',mgr:'Prince Kumar',type:'Full-time',blood:'B-',addr:'Vasai West'},
+  {id:'PG-007',name:'Kabir Malhotra',role:'Finance Manager',dept:'Finance',status:'Active',att:'Present',join:'14 Feb 2022',phone:'+91 98200 90217',email:'kabir.malhotra@propgrandeur.in',loc:'Vasai HQ',mgr:'Prince Kumar',type:'Full-time',blood:'A-',addr:'Andheri West'},
+  {id:'PG-008',name:'Kavya Nair',role:'Product Designer',dept:'Technology',status:'Probation',att:'Present',join:'01 Aug 2026',phone:'+91 99301 44782',email:'kavya.nair@propgrandeur.in',loc:'Hybrid',mgr:'Vikram Nair',type:'Full-time',blood:'O+',addr:'Malad West'},
+  {id:'PG-009',name:'Arjun Desai',role:'Sales Executive',dept:'Sales',status:'Active',att:'Absent',join:'27 Jun 2023',phone:'+91 98922 61045',email:'arjun.desai@propgrandeur.in',loc:'Field',mgr:'Aarav Mehta',type:'Full-time',blood:'B+',addr:'Virar West'},
+  {id:'PG-010',name:'Meera Joshi',role:'Site Coordinator',dept:'Operations',status:'Active',att:'Present',join:'11 Oct 2023',phone:'+91 98211 73098',email:'meera.joshi@propgrandeur.in',loc:'Virar Site',mgr:'Priya Sharma',type:'Full-time',blood:'A+',addr:'Virar East'},
+  {id:'PG-011',name:'Dev Patel',role:'Sales Executive',dept:'Sales',status:'Active',att:'Present',join:'03 Apr 2024',phone:'+91 99200 28416',email:'dev.patel@propgrandeur.in',loc:'Field',mgr:'Aarav Mehta',type:'Contract',blood:'AB-',addr:'Vasai East'},
+  {id:'PG-012',name:'Ishita Rao',role:'Content Strategist',dept:'Marketing',status:'Inactive',att:'—',join:'19 Dec 2022',phone:'+91 98110 39572',email:'ishita.rao@propgrandeur.in',loc:'Remote',mgr:'Ananya Gupta',type:'Full-time',blood:'O+',addr:'Remote — Pune'}
+];
+var TASKS = [
+  {id:'TSK-1042',title:'Vasai West site visit — Tower B client walkthrough',who:'Arjun Desai',pri:'High',due:'Today · 4:00 PM',status:'In Progress',proj:'VANN · DGS Group',desc:'Walk the client through Tower B sample flat, capture feedback on finishes and share the updated price sheet after the visit.',comments:[['Aarav Mehta','Client confirmed for 4 PM. Carry the new brochure set.','10:12 AM'],['Arjun Desai','On my way — reaching the site by 3:40 PM.','2:05 PM']]},
+  {id:'TSK-1041',title:'Prepare November payroll inputs & attendance summary',who:'Sneha Iyer',pri:'High',due:'Tomorrow',status:'In Review',proj:'Finance',desc:'Compile attendance, overtime and leave deductions for all 52 employees and hand over the verified sheet to Finance.',comments:[['Sneha Iyer','Attendance summary attached. 2 exceptions flagged for review.','Yesterday']]},
+  {id:'TSK-1039',title:'Shoot reel footage for Arcturia landing page launch',who:'Rohan Verma',pri:'Medium',due:'29 Nov',status:'To Do',proj:'Marketing',desc:'Shoot vertical footage of the new landing page on phone and desktop for the launch reel.',comments:[]},
+  {id:'TSK-1038',title:'Verify KYC documents for 3 new joiners',who:'Ananya Gupta',pri:'Medium',due:'29 Nov',status:'Submitted',proj:'Onboarding',desc:'Verify Aadhaar, PAN and bank proofs for the three December joiners and file them in their profiles.',comments:[['Ananya Gupta','2 of 3 verified. One bank proof is unclear — asked for a re-upload.','11:30 AM']]},
+  {id:'TSK-1035',title:'Fix mobile nav overlap on Premium site',who:'Vikram Nair',pri:'High',due:'Overdue · 25 Nov',status:'In Progress',proj:'Technology',overdue:true,desc:'The sticky nav overlaps the hero on small screens. Fix stacking and re-test at 360px and 390px widths.',comments:[['Kavya Nair','Looks like a z-index issue with the new hero. I can pair on this.','Yesterday']]},
+  {id:'TSK-1033',title:'Monthly rent agreement renewals — Virar office',who:'Meera Joshi',pri:'Low',due:'02 Dec',status:'To Do',proj:'Operations',desc:'Collect signed renewals from the Virar office landlord and file copies with Finance.',comments:[]},
+  {id:'TSK-1030',title:'Q3 performance review forms — Sales team',who:'Aarav Mehta',pri:'Medium',due:'05 Dec',status:'Completed',proj:'Performance',desc:'Complete self and manager review forms for the Sales team for the H2 cycle.',comments:[['Aarav Mehta','All 14 forms submitted.','24 Nov']]},
+  {id:'TSK-1028',title:'Design leave calendar poster for office notice board',who:'Kavya Nair',pri:'Low',due:'06 Dec',status:'Completed',proj:'Design',desc:'A3 poster with the 2027 holiday and leave calendar for the Vasai HQ notice board.',comments:[]}
+];
+var LEAVES = [
+  {id:'LV-231',name:'Vikram Nair',type:'Casual Leave',dates:'26 – 28 Nov',from:'2026-11-26',to:'2026-11-28',days:3,reason:'Family function in Kochi',status:'Approved',balance:'9 days left',applied:'24 Nov',history:[['Applied','24 Nov · 10:02 AM'],['Approved by Prince Kumar','24 Nov · 1:40 PM']]},
+  {id:'LV-234',name:'Rohan Verma',type:'Sick Leave',dates:'28 Nov',from:'2026-11-28',to:'2026-11-28',days:1,reason:'Fever — doctor advised rest',status:'Pending',balance:'6 days left',applied:'28 Nov',history:[['Applied','28 Nov · 8:15 AM']]},
+  {id:'LV-235',name:'Meera Joshi',type:'Earned Leave',dates:'08 – 12 Dec',from:'2026-12-08',to:'2026-12-12',days:5,reason:'Pre-planned family trip',status:'Pending',balance:'14 days left',applied:'26 Nov',history:[['Applied','26 Nov · 4:22 PM']]},
+  {id:'LV-236',name:'Dev Patel',type:'Casual Leave',dates:'01 Dec',from:'2026-12-01',to:'2026-12-01',days:1,reason:'Personal work at bank',status:'Pending',balance:'4 days left',applied:'27 Nov',history:[['Applied','27 Nov · 9:48 AM']]},
+  {id:'LV-229',name:'Ishita Rao',type:'Sick Leave',dates:'20 Nov',from:'2026-11-20',to:'2026-11-21',days:2,reason:'Migraine',status:'Rejected',balance:'3 days left',applied:'19 Nov',history:[['Applied','19 Nov · 7:30 PM'],['Rejected — no medical note attached','20 Nov · 9:05 AM']]}
+];
+var CORRECTIONS = [
+  {id:'COR-18',name:'Rohan Verma',date:'27 Nov',detail:'Missed check-out — requested 6:42 PM',status:'Pending',type:'Missed punch'},
+  {id:'COR-17',name:'Dev Patel',date:'26 Nov',detail:'Field visit — check-in from client site at 11:20 AM',status:'Pending',type:'Location'},
+  {id:'COR-15',name:'Meera Joshi',date:'25 Nov',detail:'Biometric failed at Virar site — requested 9:04 AM',status:'Approved',type:'Device issue'}
+];
+var SLIPS = [['Aarav Mehta',92400,'Published'],['Priya Sharma',78250,'Published'],['Kabir Malhotra',105600,'Published'],['Sneha Iyer',54800,'Published'],['Rohan Verma',48900,'Draft'],['Vikram Nair',71300,'Draft']];
+var NOTIFS = [
+  {t:'3 leave requests are waiting for approval',s:'Leave · 12 min ago',unread:true,ic:'cal',c:'#E8833A'},
+  {t:'November payroll draft is ready for review',s:'Payroll · 1 hr ago',unread:true,ic:'wallet',c:'#1E7F5C'},
+  {t:'Kavya Nair accepted her invitation',s:'People · 3 hrs ago',unread:true,ic:'users',c:'#2563C9'},
+  {t:'Task TSK-1035 is overdue by 3 days',s:'Tasks · 5 hrs ago',unread:false,ic:'tasks',c:'#C93A2B'},
+  {t:'Attendance for 27 Nov has been finalised',s:'Attendance · Yesterday',unread:false,ic:'clock',c:'#0E7490'},
+  {t:'H2 performance cycle closes on 20 Dec',s:'Performance · Yesterday',unread:false,ic:'chart',c:'#6D4FA1'}
+];
+var GOALS = [
+  {t:'Close 6 site-visit bookings',due:'15 Dec',pct:72,tag:'Sales'},
+  {t:'Complete H2 self-review',due:'10 Dec',pct:100,tag:'Review'},
+  {t:'Finish Figma-to-web handoff course',due:'31 Dec',pct:40,tag:'Learning'},
+  {t:'Publish 4 case-study pages',due:'20 Dec',pct:25,tag:'Work'}
+];
+var AUDIT = [
+  {t:'Payroll run NOV-2026 published',who:'Prince Kumar',when:'28 Nov · 9:02 AM',tag:'Payroll'},
+  {t:'Leave LV-231 approved',who:'Prince Kumar',when:'24 Nov · 1:40 PM',tag:'Leave'},
+  {t:'Role changed — Sneha Iyer to Payroll Maker',who:'Prince Kumar',when:'22 Nov · 11:18 AM',tag:'Access'},
+  {t:'Employee PG-008 activated account',who:'Kavya Nair',when:'21 Nov · 8:44 AM',tag:'People'},
+  {t:'Geofence radius updated to 300 m',who:'Prince Kumar',when:'19 Nov · 5:26 PM',tag:'Attendance'},
+  {t:'Failed sign-in attempt (2)',who:'Unknown device',when:'18 Nov · 11:52 PM',tag:'Security'}
+];
+
+/* ================= State & helpers ================= */
+var state = { stack:[], tab:'home', dept:'All', query:'', dirQuery:'', taskFilter:'All', boardCol:'To Do', checkedIn:false, checkInAt:null, empTab:'Overview', os:'ios', slipPub:false, runStep:1, calSel:28, attDay:'28 Nov' };
+function $(s){ return document.querySelector(s); }
+function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+var toastTimer;
+function toast(msg){
+  var t = $('#toast'); t.innerHTML = IC.check + '<span>'+msg+'</span>'; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+function openSheet(html){ $('#sheet-box').innerHTML = '<div class="grab"></div>' + html; $('#sheet-wrap').classList.add('open'); }
+function closeSheet(){ $('#sheet-wrap').classList.remove('open'); }
+function confirmSheet(title, body, cta, fn){
+  openSheet('<h3>'+title+'</h3><p class="sub">'+body+'</p><div style="height:18px"></div><div class="btn-row"><button class="btn-big btn-soft" onclick="closeSheet()">Cancel</button><button class="btn-big btn-forest" id="cf-ok">'+cta+'</button></div>');
+  $('#cf-ok').onclick = function(){ closeSheet(); fn(); };
+}
+function secLabel(t){ return '<div class="sec-label">'+t+'</div>'; }
+function groupRows(rows){ return '<div class="group">'+rows+'</div>'; }
+function navRow(iconName, color, t1, t2, nav, param){
+  return '<button class="row" data-nav="'+nav+'"'+(param?' data-param="'+param+'"':'')+'><span class="row-ic" style="background:'+color+'">'+IC[iconName]+'</span><span class="grow"><span class="t1">'+t1+'</span>'+(t2?'<span class="t2" style="display:block">'+t2+'</span>':'')+'</span>'+IC.chev+'</button>';
+}
+function kvCard(pairs){
+  return '<div class="card" style="padding:4px 16px">'+pairs.map(function(p){ return '<div class="kv"><span>'+p[0]+'</span><b>'+p[1]+'</b></div>'; }).join('')+'</div>';
+}
+function tile(iconName, color, bg, big, label, em, cls, nav){
+  return '<button class="tile" '+(nav?'data-nav="'+nav+'"':'')+'><span class="tic" style="background:'+bg+';color:'+color+'">'+IC[iconName]+'</span><b>'+big+'</b><span>'+label+'</span>'+(em?'<em class="'+(cls||'up')+'">'+em+'</em>':'')+'</button>';
+}
+function divTile(big, label, em, cls, color){
+  return '<div class="tile"><b'+(color?' style="color:'+color+'"':'')+'>'+big+'</b><span>'+label+'</span>'+(em?'<em class="'+(cls||'up')+'">'+em+'</em>':'')+'</div>';
+}
+function bars(rows){
+  return rows.map(function(r){ return '<div class="bar-row"><div class="br-top"><span>'+r[0]+'</span><b>'+(r[2]||r[1]+'%')+'</b></div><div class="progress"><i data-w="'+r[1]+'"'+(r[3]?' class="'+r[3]+'"':'')+'></i></div></div>'; }).join('');
+}
+function animateProgress(){
+  requestAnimationFrame(function(){ setTimeout(function(){
+    $$('.progress i').forEach(function(el){ el.style.width = el.dataset.w + '%'; });
+    $$('#week-chart .bar').forEach(function(b){ b.style.height = b.dataset.h+'px'; });
+  }, 70); });
+}
+function headBlock(title, sub, right){
+  return '<div class="head-row"><div class="grow"><h1 class="large-title">'+title+'</h1>'+(sub?'<p class="page-sub">'+sub+'</p>':'')+'</div>'+(right||'')+'</div>';
+}
+function addBtn(nav){ return '<button class="icon-btn" data-nav="'+nav+'" aria-label="Add" style="background:var(--forest);color:#fff;border-color:var(--forest)">'+IC.plus+'</button>'; }
+function appbar(title, right){
+  return '<div class="appbar"><button class="back-btn" data-back>'+IC.back+'<span class="bl">Back</span></button><div class="ttl">'+title+'</div>'+(right||'<span style="width:40px"></span>')+'</div>';
+}
+function successBlock(title, body){
+  return '<div class="success-hero"><div class="ring">'+IC.check+'</div><h3>'+title+'</h3><p>'+body+'</p></div>';
+}
+function fieldHtml(label, inner, hint){ return '<div class="field"><label>'+label+'</label>'+inner+(hint?'<p class="hint">'+hint+'</p>':'')+'</div>'; }
+function inp(id, val, ph, type){ return '<input class="inp" id="'+id+'" '+(type?'type="'+type+'" ':'')+'value="'+(val||'')+'" placeholder="'+(ph||'')+'" />'; }
+function sel(id, opts, val){ return '<select class="inp" id="'+id+'">'+opts.map(function(o){ return '<option'+(o===val?' selected':'')+'>'+o+'</option>'; }).join('')+'</select>'; }
+function empById(id){ return EMP.filter(function(e){ return e.id===id; })[0]; }
+function leaveById(id){ return LEAVES.filter(function(l){ return l.id===id; })[0]; }
+function novCal(selDay, marks){
+  var cells = '<span class="hd">MO</span><span class="hd">TU</span><span class="hd">WE</span><span class="hd">TH</span><span class="hd">FR</span><span class="hd">SA</span><span class="hd">SU</span>';
+  for (var k=0;k<6;k++) cells += '<span class="d"></span>';
+  for (var d=1; d<=30; d++){
+    var dow = (6 + d - 1) % 7;
+    var cls = (marks && marks[d]) || 'p'; if (dow===6) cls='off'; if (d===28) cls += ' today'; if (d===selDay) cls += ' sel';
+    cells += '<button class="d '+cls+'" data-calday="'+d+'">'+d+'</button>';
+  }
+  return '<div class="cal">'+cells+'</div>';
+}
+</script>
+<script>
+/* ================= Screen registry ================= */
+var GROUPS = [
+  {name:'Authentication', ids:['login','forgot','reset','activate','unauthorized']},
+  {name:'Dashboard & Employees', ids:['dashboard','directory','add-employee','emp-profile','edit-employee','departments','designations','org']},
+  {name:'Attendance', ids:['att-overview','att-register','att-emp-details','checkin','att-calendar','att-corrections','att-reports']},
+  {name:'Payroll & Salary', ids:['pay-dashboard','pay-structure','pay-emp-salary','pay-run','pay-approval','pay-payslips','pay-slip-view','pay-reports']},
+  {name:'Task Management', ids:['task-dashboard','task-all','task-create','task-details','task-edit','task-board','task-review','work-report']},
+  {name:'Leave Management', ids:['leave-dashboard','leave-apps','leave-apply','leave-details','leave-approval','leave-calendar','leave-balances']},
+  {name:'Performance', ids:['perf-dashboard','perf-emp','perf-kpis','perf-review-form','perf-goals','perf-reports']},
+  {name:'Employee Self-Service', ids:['emp-dashboard','my-profile','my-attendance','my-tasks','my-leave','my-salary','my-payslips','my-performance','notifications','help']},
+  {name:'Settings & System', ids:['set-company','set-users','set-roles','set-hours','set-leave-policy','set-attendance','set-payroll','set-notifications','set-audit','set-security']}
+];
+var SCREENS = {};
+function def(id, n, title, route, tab, render){ SCREENS[id] = {id:id, n:n, title:title, route:route, tab:tab||null, render:render}; }
+function groupOf(id){ for (var i=0;i<GROUPS.length;i++) if (GROUPS[i].ids.indexOf(id)>-1) return GROUPS[i].name; return ''; }
+
+/* ---------- 01–05 Authentication ---------- */
+def('login', 1, 'Login', '/login', null, function(){ return ''; }); /* rendered as the auth view */
+def('forgot', 2, 'Forgot Password', '/forgot-password', null, function(){
+  return appbar('Forgot Password') +
+  '<div style="height:10px"></div><h2 class="large-title" style="font-size:26px">Reset your password</h2>' +
+  '<p class="page-sub">Enter your work email and we will send a secure reset link, valid for 30 minutes.</p>' +
+  '<div style="height:20px"></div><form id="fp-form" novalidate>' +
+  fieldHtml('Work email', inp('fp-email','admin@propgrandeur.in','you@propgrandeur.in','email')) +
+  '<button class="btn-big btn-emerald" type="submit">Send Reset Link</button></form>' +
+  '<div class="alert green" id="fp-done" style="margin-top:16px">'+IC.check+'<span>Reset link sent. Check your inbox — and the spam folder, just in case.</span></div>' +
+  secLabel('Having trouble?') + groupRows(navRow('help','#0E7490','Help & Support','FAQs and support contact','help'));
+});
+def('reset', 3, 'Reset Password', '/reset-password', null, function(){
+  return appbar('Reset Password') +
+  '<div style="height:10px"></div><h2 class="large-title" style="font-size:26px">Set a new password</h2>' +
+  '<p class="page-sub">Choose a strong password you do not use anywhere else.</p>' +
+  '<div style="height:20px"></div><form id="rp-form" novalidate>' +
+  fieldHtml('New password', '<div class="inp-wrap"><input class="inp" id="rp-pass" type="password" placeholder="Minimum 8 characters" /><button type="button" class="eye" data-eye="rp-pass">'+IC.eye+'</button></div><div class="strength" id="rp-str"><i></i><i></i><i></i></div>') +
+  fieldHtml('Confirm password', '<input class="inp" id="rp-conf" type="password" placeholder="Repeat the new password" /><p class="err-msg" id="rp-err">Passwords do not match.</p>') +
+  '<button class="btn-big btn-emerald" type="submit">Update Password</button></form>';
+});
+def('activate', 4, 'Account Activation', '/activate-account', null, function(){
+  return appbar('Activate Account') +
+  '<div style="height:8px"></div>' + avatar('Kavya Nair', 64) +
+  '<h2 class="large-title" style="font-size:26px;margin-top:14px">Welcome, Kavya</h2>' +
+  '<p class="page-sub">Ananya Gupta (HR) invited you to join PropGrandeur Workforce as Product Designer, Technology. Set your password to activate your account.</p>' +
+  '<div style="height:18px"></div>' + kvCard([['Employee ID','PG-008'],['Work email','kavya.nair@propgrandeur.in'],['Department','Technology'],['Start date','01 Aug 2026']]) +
+  '<div style="height:18px"></div><form id="act-form" novalidate>' +
+  fieldHtml('Create password', '<input class="inp" id="act-pass" type="password" placeholder="Minimum 8 characters" />') +
+  fieldHtml('Confirm password', '<input class="inp" id="act-conf" type="password" placeholder="Repeat the password" /><p class="err-msg" id="act-err">Passwords do not match, or are under 8 characters.</p>') +
+  '<label class="remember" style="margin:2px 2px 16px"><input type="checkbox" id="act-terms" /> I accept the company IT &amp; data policy</label>' +
+  '<button class="btn-big btn-emerald" type="submit">Activate My Account</button></form>';
+});
+def('unauthorized', 5, 'Access Denied', '/unauthorized', null, function(){
+  return appbar('Access Denied') +
+  '<div class="success-hero"><div class="ring" style="background:var(--red-soft);color:var(--red)">'+IC.shield+'</div><h3>You don\u2019t have access</h3><p>This area is restricted. Payroll details, for example, are visible only to Finance and Admin roles. If you think this is a mistake, ask your admin to update your role.</p></div>' +
+  '<div style="height:18px"></div>' + kvCard([['Your role','Employee'],['Area requested','Payroll · Salary Details'],['Needed role','Finance or Admin']]) +
+  '<div style="height:18px"></div><div class="btn-row"><button class="btn-big btn-soft" data-back>Go Back</button><button class="btn-big btn-forest" data-nav="help">Request Access</button></div>';
+});
+
+/* ---------- 06 Admin Dashboard ---------- */
+function approvalRows(){
+  var pending = LEAVES.filter(function(l){ return l.status==='Pending'; });
+  if (!pending.length) return '<div class="empty-note">All caught up — no requests waiting.</div>';
+  return pending.map(function(l){
+    return '<div class="row">'+avatar(l.name,40)+'<div class="grow"><div class="t1">'+l.name+'</div><div class="t2">'+l.type+' · '+l.dates+'</div></div><button class="pill-btn ok" data-approve="'+l.id+'">Approve</button><button class="pill-btn no" data-nav="leave-details" data-param="'+l.id+'">View</button></div>';
+  }).join('');
+}
+def('dashboard', 6, 'Admin Dashboard', '/admin/dashboard', 'home', function(){
+  return '<div class="head-row"><span>'+avatar('Prince Kumar',44)+'</span><div class="grow"><div class="greet" id="greet-line">Good morning</div><div style="font-size:16.5px;font-weight:700;letter-spacing:-.02em">Prince Kumar</div></div>' +
+  '<button class="icon-btn" data-nav="notifications" aria-label="Notifications">'+IC.bell+'<span class="dot"></span></button></div>' +
+  '<div class="hero"><div class="kicker"><i></i> Sat, 28 Nov · Vasai HQ</div><div class="clock" id="live-clock">09:41:07</div><div class="hsub" id="checkin-status">You haven\u2019t checked in yet today</div>' +
+  '<button class="hero-btn" id="checkin-btn">Check In Now</button>' +
+  '<div class="hero-meta"><div><b>9:00 AM</b><span>Shift start</span></div><div><b>6:30 PM</b><span>Shift end</span></div><div><b id="worked-today">—</b><span>Worked</span></div></div></div>' +
+  '<div class="tiles">' +
+    tile('users','#1E7F5C','var(--green-soft)','52','Total employees','↑ 4 this month','up','directory') +
+    tile('clock','#2563C9','var(--blue-soft)','46','Present today','88.5% attendance','up','att-overview') +
+    tile('cal','#9A6B12','var(--amber-soft)',String(LEAVES.filter(function(l){return l.status==='Pending';}).length),'Leave requests','Needs your decision','warn','leave-apps') +
+    tile('tasks','#8A6D2F','var(--gold-soft)','8','Open tasks','1 overdue · high','bad','task-all') +
+  '</div>' +
+  secLabel('Needs your approval') + '<div class="group" id="home-approvals">'+approvalRows()+'</div>' +
+  secLabel('Attendance this week') + '<div class="card"><div class="week" id="week-chart"></div><div style="display:flex;gap:16px;padding:12px 16px 15px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted);font-weight:500"><span>Absent <b style="color:var(--ink)">3</b></span><span>Late <b style="color:var(--ink)">2</b></span><span>On leave <b style="color:var(--ink)">1</b></span><span style="margin-left:auto" class="badge green plain">88.5% avg</span></div></div>' +
+  secLabel('Quick actions') + groupRows(
+    navRow('users','#1E7F5C','Add employee','Form, department & invite','add-employee') +
+    navRow('tasks','#2563C9','Create task','Assign with priority & due date','task-create') +
+    navRow('wallet','#102B25','Run payroll','November 2026 cycle','pay-run') +
+    navRow('report','#6D4FA1','Attendance report','Monthly summary & export','att-reports')) +
+  secLabel('Recent activity') + '<div class="group">' +
+    [['Kavya Nair','accepted her invitation · 9:12 AM'],['Sneha Iyer','submitted payroll inputs · 8:47 AM'],['Aarav Mehta','finished Q3 Sales reviews · Yesterday'],['Rohan Verma','asked for a check-out fix · Yesterday']].map(function(a){
+      return '<div class="row">'+avatar(a[0],36)+'<div class="grow"><div class="t1" style="white-space:normal">'+a[0]+'</div><div class="t2 wrap">'+a[1]+'</div></div></div>';
+    }).join('') + '</div>';
+});
+
+/* ---------- 07 Directory ---------- */
+function peopleRows(){
+  var list = EMP.filter(function(e){
+    return (state.dept==='All' || e.dept===state.dept) && (e.name+' '+e.role+' '+e.id).toLowerCase().indexOf(state.query.toLowerCase()) > -1;
+  });
+  if (!list.length) return '<div class="empty-note">No one matches that search.</div>';
+  return list.map(function(e){
+    return '<button class="row" data-nav="emp-profile" data-param="'+e.id+'">'+avatar(e.name,42)+'<div class="grow"><div class="t1">'+e.name+'</div><div class="t2">'+e.role+' · '+e.dept+'</div></div>'+badge(e.att)+IC.chev+'</button>';
+  }).join('');
+}
+def('directory', 7, 'Employee Directory', '/admin/employees', 'people', function(){
+  var seg = ['All'].concat(DEPTS).map(function(d){ return '<button data-dept="'+d+'" class="'+(state.dept===d?'on':'')+'">'+(d==='Human Resources'?'HR':d)+'</button>'; }).join('');
+  return headBlock('People','52 people · 6 departments · search, filter & export', addBtn('add-employee')) +
+  '<div class="searchbar">'+IC.search+'<input id="emp-search" type="search" placeholder="Search name, role or ID" value="'+state.query+'" /></div>' +
+  '<div class="seg scrollx" id="dept-seg">'+seg+'</div>' +
+  '<div style="height:16px"></div><div class="group" id="emp-list">'+peopleRows()+'</div>' +
+  '<p class="page-sub" style="text-align:center;margin-top:14px" id="emp-count">Showing '+EMP.filter(function(e){ return (state.dept==='All' || e.dept===state.dept) && (e.name+' '+e.role+' '+e.id).toLowerCase().indexOf(state.query.toLowerCase()) > -1; }).length+' of '+EMP.length+' people</p>' +
+  '<button class="btn-big btn-line" style="margin-top:12px" data-act="export-emp">'+IC.download+' Export Directory (CSV)</button>';
+}, );
+
+/* ---------- 08 Add Employee ---------- */
+def('add-employee', 8, 'Add New Employee', '/admin/employees/add', 'people', function(){
+  return appbar('Add Employee') +
+  '<p class="page-sub">They receive an invitation to activate their account (Screen 04).</p><div style="height:16px"></div>' +
+  '<form id="add-emp-form" novalidate>' +
+  fieldHtml('Full name', inp('ne-name','','e.g. Kavya Nair')) +
+  fieldHtml('Work email', inp('ne-email','','name@propgrandeur.in','email')) +
+  fieldHtml('Phone', inp('ne-phone','','+91 …','tel')) +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Department', sel('ne-dept', DEPTS)) +
+    fieldHtml('Designation', inp('ne-role','','e.g. Sales Executive')) +
+  '</div>' +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Manager', sel('ne-mgr', ['Prince Kumar','Aarav Mehta','Priya Sharma','Kabir Malhotra','Ananya Gupta'])) +
+    fieldHtml('Employment type', sel('ne-type', ['Full-time','Contract','Intern','Part-time'])) +
+  '</div>' +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Joining date', inp('ne-join','2026-12-01','','date')) +
+    fieldHtml('Work location', sel('ne-loc', ['Vasai HQ','Virar Site','Hybrid','Remote','Field'])) +
+  '</div>' +
+  '<label class="remember" style="margin:2px 2px 18px"><input type="checkbox" checked id="ne-invite" /> Send activation invite by email</label>' +
+  '<button class="btn-big btn-emerald" type="submit">Add Employee &amp; Send Invite</button></form>';
+});
+
+/* ---------- 09 Employee Profile ---------- */
+def('emp-profile', 9, 'Employee Profile', '/admin/employees/:id', 'people', function(p){
+  var e = empById(p) || EMP[0];
+  var tabs = ['Overview','Employment','Documents','Attendance','History'];
+  var body = '';
+  if (state.empTab==='Overview'){
+    body = kvCard([['Employee ID', e.id],['Email', e.email],['Phone', e.phone],['Blood group', e.blood],['Address', e.addr],['Work location', e.loc]]);
+  } else if (state.empTab==='Employment'){
+    body = kvCard([['Designation', e.role],['Department', e.dept],['Manager', e.mgr],['Employment type', e.type],['Joined', e.join],['Status', e.status],['Shift','General · 9:00 AM – 6:30 PM'],['Weekly off','Sunday']]);
+  } else if (state.empTab==='Documents'){
+    body = groupRows(
+      '<div class="row"><span class="row-ic" style="background:#1E7F5C">'+IC.file+'</span><div class="grow"><div class="t1">Aadhaar Card</div><div class="t2">Verified · 12 Mar 2022</div></div>'+badge('Verified')+'</div>' +
+      '<div class="row"><span class="row-ic" style="background:#2563C9">'+IC.file+'</span><div class="grow"><div class="t1">PAN Card</div><div class="t2">Verified · 12 Mar 2022</div></div>'+badge('Verified')+'</div>' +
+      '<div class="row"><span class="row-ic" style="background:#9A6B12">'+IC.file+'</span><div class="grow"><div class="t1">Offer Letter — Signed</div><div class="t2">PDF · Signed digitally</div></div>'+badge('Verified')+'</div>' +
+      '<div class="row"><span class="row-ic" style="background:#C93A2B">'+IC.file+'</span><div class="grow"><div class="t1">Bank Proof</div><div class="t2">Cancelled cheque — re-upload requested</div></div>'+badge('Pending')+'</div>');
+  } else if (state.empTab==='Attendance'){
+    body = '<div class="tiles" style="margin-top:0">'+divTile('92%','Attendance · Nov','22 of 24 days','up')+divTile('2','Late arrivals','Within grace','warn')+'</div>' +
+      '<div style="height:14px"></div><button class="btn-big btn-line" data-nav="att-emp-details" data-param="'+e.id+'">Open full attendance history</button>';
+  } else {
+    body = '<div class="card" style="padding:16px"><div class="tl">' +
+      '<div class="tl-it"><div class="tt1">Designation updated</div><div class="tt2">'+e.role+' · effective 01 Apr 2026</div></div>' +
+      '<div class="tl-it"><div class="tt1">Confirmed from probation</div><div class="tt2">Completed on '+e.join+'</div></div>' +
+      '<div class="tl-it"><div class="tt1">Joined PropGrandeur</div><div class="tt2">'+e.join+' · '+e.loc+'</div></div></div></div>';
+  }
+  return appbar('Employee Profile', '<button class="bar-act" data-nav="edit-employee" data-param="'+e.id+'" aria-label="Edit">'+IC.sliders+'</button>') +
+  '<div style="display:flex;gap:14px;align-items:center;padding:8px 0 4px">'+avatar(e.name,60)+'<div style="flex:1;min-width:0"><h2 style="font-size:21px;font-weight:800;letter-spacing:-.025em">'+e.name+'</h2><p class="page-sub" style="margin-top:2px">'+e.role+' · '+e.dept+'</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+badge(e.status)+badge(e.att)+'<span class="badge gold plain">'+e.type+'</span></div></div></div>' +
+  '<div class="seg scrollx" id="emp-tabs">'+tabs.map(function(t){ return '<button data-etab="'+t+'" class="'+(state.empTab===t?'on':'')+'">'+t+'</button>'; }).join('')+'</div>' +
+  '<div style="height:16px"></div><div id="emp-tab-body">'+body+'</div>' +
+  '<div class="btn-row" style="margin-top:16px"><button class="btn-big btn-soft" data-act="msg-emp">Message</button><button class="btn-big btn-forest" data-act="call-emp">Call</button></div>' +
+  '<button class="btn-big btn-line" style="margin-top:10px;color:var(--red)" data-act="deactivate">Deactivate Employee</button>';
+});
+
+/* ---------- 10 Edit Employee ---------- */
+def('edit-employee', 10, 'Edit Employee', '/admin/employees/:id/edit', 'people', function(p){
+  var e = empById(p) || EMP[0];
+  return appbar('Edit Employee') +
+  '<p class="page-sub">Updating '+e.name+' · '+e.id+'. Changes are written to the audit log.</p><div style="height:16px"></div>' +
+  '<form id="edit-emp-form" novalidate>' +
+  fieldHtml('Full name', inp('ee-name', e.name)) +
+  fieldHtml('Work email', inp('ee-email', e.email, '', 'email')) +
+  fieldHtml('Phone', inp('ee-phone', e.phone, '', 'tel')) +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Department', sel('ee-dept', DEPTS, e.dept)) +
+    fieldHtml('Designation', inp('ee-role', e.role)) +
+  '</div>' +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Manager', sel('ee-mgr', ['Prince Kumar','Aarav Mehta','Priya Sharma','Kabir Malhotra','Ananya Gupta'], e.mgr)) +
+    fieldHtml('Status', sel('ee-status', ['Active','Probation','On leave','Inactive'], e.status)) +
+  '</div>' +
+  fieldHtml('Work location', sel('ee-loc', ['Vasai HQ','Virar Site','Hybrid','Remote','Field'], e.loc)) +
+  '<button class="btn-big btn-emerald" type="submit">Save Changes</button></form>';
+});
+
+/* ---------- 11 Departments ---------- */
+def('departments', 11, 'Departments', '/admin/departments', 'people', function(){
+  var data = [['Sales','Aarav Mehta',14,'₹4.2L / mo'],['Operations','Priya Sharma',11,'₹3.1L / mo'],['Marketing','Rohan Verma',8,'₹1.8L / mo'],['Finance','Sneha Iyer',6,'₹2.4L / mo'],['Technology','Vikram Nair',9,'₹3.6L / mo'],['Human Resources','Ananya Gupta',4,'₹1.2L / mo']];
+  return appbar('Departments', addBtn('add-department')) +
+  '<p class="page-sub">6 departments · create, edit and assign department heads.</p><div style="height:14px"></div>' +
+  data.map(function(d){
+    return '<div class="card" style="padding:15px 16px;margin-bottom:11px"><div style="display:flex;gap:11px;align-items:center">'+avatar(d[0],42)+'<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700;letter-spacing:-.015em">'+d[0]+'</div><div style="font-size:12.5px;color:var(--muted);font-weight:500">Head · '+d[1]+'</div></div><span class="badge grey plain">'+d[2]+' people</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:11px"><span style="font-size:12.5px;color:var(--muted);font-weight:500">Budget '+d[3]+'</span><button class="pill-btn no" data-act="edit-dept" data-param="'+d[0]+'">Edit</button></div></div>';
+  }).join('');
+});
+
+/* ---------- 12 Designations ---------- */
+def('designations', 12, 'Designations', '/admin/designations', 'people', function(){
+  var data = [['Senior Sales Manager','Sales','L4',2],['Sales Executive','Sales','L2',9],['Operations Manager','Operations','L4',2],['Site Coordinator','Operations','L2',6],['Digital Marketer','Marketing','L3',4],['Content Strategist','Marketing','L3',3],['Finance Manager','Finance','L4',1],['Accountant','Finance','L3',3],['Frontend Developer','Technology','L3',4],['Product Designer','Technology','L3',2],['HR Executive','Human Resources','L3',3]];
+  return appbar('Designations', addBtn('add-designation')) +
+  '<p class="page-sub">11 job titles mapped to departments and levels L1–L5.</p><div style="height:14px"></div>' +
+  groupRows(data.map(function(d){
+    return '<div class="row"><div class="grow"><div class="t1">'+d[0]+'</div><div class="t2">'+d[1]+' · Level '+d[2]+'</div></div><span class="badge grey plain">'+d[3]+' people</span><button class="pill-btn no" data-act="edit-desig" data-param="'+d[0]+'">Edit</button></div>';
+  }).join(''));
+});
+
+/* ---------- 13 Org Structure ---------- */
+def('org', 13, 'Organization Structure', '/admin/organization', 'people', function(){
+  function node(name, role, depth, reports){
+    return '<div class="row" style="padding-left:'+(16+depth*22)+'px">'+avatar(name,38)+'<div class="grow"><div class="t1">'+name+'</div><div class="t2">'+role+'</div></div>'+(reports?'<span class="badge grey plain">'+reports+' reports</span>':'')+'</div>';
+  }
+  return appbar('Org Structure') +
+  '<p class="page-sub">Reporting hierarchy across PropGrandeur.</p><div style="height:14px"></div>' +
+  groupRows(
+    node('Prince Kumar','Founder · Administrator',0,4) +
+    node('Aarav Mehta','Senior Sales Manager',1,2) + node('Arjun Desai','Sales Executive',2) + node('Dev Patel','Sales Executive',2) +
+    node('Priya Sharma','Operations Manager',1,1) + node('Meera Joshi','Site Coordinator',2) +
+    node('Kabir Malhotra','Finance Manager',1,1) + node('Sneha Iyer','Accountant',2) +
+    node('Ananya Gupta','HR Executive',1,2) + node('Rohan Verma','Digital Marketer',2) + node('Vikram Nair','Frontend Developer',2)) +
+  '<p class="page-sub" style="text-align:center;margin-top:14px">52 people · 4 direct reports to Admin</p>';
+});
+
+/* ---------- 14 Attendance Overview ---------- */
+def('att-overview', 14, 'Attendance Overview', '/admin/attendance', 'attend', function(){
+  return headBlock('Attendance','Saturday, 28 November 2026 · daily summary & exceptions') +
+  '<div class="tiles">' +
+    divTile('46','Present today','of 52 employees','up','var(--emerald)') +
+    divTile('2','Late today','15-min grace used','warn','var(--amber)') +
+    divTile('3','Absent','No leave applied','bad','var(--red)') +
+    divTile('1','On leave','Approved leave','up','var(--blue)') +
+  '</div>' +
+  secLabel('Today\u2019s register') + '<button class="btn-big btn-line" data-nav="att-register">Open Daily Register</button>' +
+  secLabel('Exceptions needing action') + groupRows(
+    '<div class="row"><span class="row-ic" style="background:#C93A2B">'+IC.alert+'</span><div class="grow"><div class="t1">Arjun Desai — absent, no leave</div><div class="t2">Sales · 3rd absence this month</div></div><button class="pill-btn no" data-act="nudge">Nudge</button></div>' +
+    '<div class="row"><span class="row-ic" style="background:#9A6B12">'+IC.clock+'</span><div class="grow"><div class="t1">2 correction requests pending</div><div class="t2">Missed punch · field check-in</div></div><button class="pill-btn ok" data-nav="att-corrections">Review</button></div>') +
+  secLabel('This month') + '<div class="card" style="padding:16px">'+bars([['Present',88,'88.5% avg'],['Late',6,'6%'],['Absent',4,'4%'],['On leave',2,'2%']])+'</div>' +
+  '<div class="btn-row" style="margin-top:14px"><button class="btn-big btn-soft" data-nav="att-calendar">Calendar</button><button class="btn-big btn-forest" data-nav="att-reports">Reports</button></div>';
+});
+
+/* ---------- 15 Daily Register ---------- */
+def('att-register', 15, 'Daily Attendance Register', '/admin/attendance/daily', 'attend', function(){
+  var rows = EMP.filter(function(e){ return e.status!=='Inactive'; });
+  return appbar('Daily Register') +
+  '<div class="seg" id="reg-days">'+['26 Nov','27 Nov','28 Nov'].map(function(d){ return '<button data-regday="'+d+'" class="'+(state.attDay===d?'on':'')+'">'+d+(d==='28 Nov'?' · Today':'')+'</button>'; }).join('')+'</div>' +
+  '<div style="height:14px"></div><div class="group">' +
+  rows.map(function(e,i){
+    var tin = (e.att==='Absent'||e.att==='On leave') ? '—' : (e.att==='Late' ? '9:31 AM' : '9:0'+(i%9)+' AM');
+    var tout = (e.att==='Absent'||e.att==='On leave') ? '—' : '6:'+(30+(i%25))+' PM';
+    return '<button class="row" data-nav="att-emp-details" data-param="'+e.id+'">'+avatar(e.name,38)+'<div class="grow"><div class="t1">'+e.name+'</div><div class="t2">In '+tin+' · Out '+tout+' · '+e.dept+'</div></div>'+badge(e.att)+'</button>';
+  }).join('') + '</div>' +
+  '<button class="btn-big btn-line" style="margin-top:14px" data-act="export-att">'+IC.download+' Export Register (CSV)</button>';
+});
+
+/* ---------- 16 Employee Attendance Details ---------- */
+def('att-emp-details', 16, 'Employee Attendance', '/admin/attendance/:employeeId', 'attend', function(p){
+  var e = empById(p) || EMP[2];
+  var days = [['Fri, 27 Nov','9:04 AM','6:31 PM','9h 27m','Present'],['Thu, 26 Nov','9:12 AM','6:30 PM','9h 18m','Present'],['Wed, 25 Nov','9:31 AM','6:42 PM','9h 11m','Late'],['Tue, 24 Nov','—','—','—','On leave'],['Mon, 23 Nov','9:02 AM','6:35 PM','9h 33m','Present']];
+  return appbar('Attendance Details') +
+  '<div style="display:flex;gap:12px;align-items:center;padding:6px 0 2px">'+avatar(e.name,48)+'<div><div style="font-size:16.5px;font-weight:700;letter-spacing:-.02em">'+e.name+'</div><div class="page-sub" style="margin-top:1px">'+e.role+' · '+e.dept+'</div></div></div>' +
+  '<div class="tiles">'+divTile('92%','Present · Nov','22 of 24 days','up')+divTile('186h','Hours worked','Nov total','up')+divTile('2','Late arrivals','Both in grace','warn')+divTile('1','Leave taken','Casual · 24 Nov','up')+'</div>' +
+  secLabel('Day-wise history') + groupRows(days.map(function(d){
+    return '<div class="row"><div class="grow"><div class="t1">'+d[0]+'</div><div class="t2">In '+d[1]+' · Out '+d[2]+' · '+d[3]+'</div></div>'+badge(d[4])+'</div>';
+  }).join('')) +
+  '<button class="btn-big btn-line" style="margin-top:14px" data-nav="att-corrections">View correction requests</button>';
+});
+
+/* ---------- 17 Check-in / Check-out ---------- */
+def('checkin', 17, 'Check-in / Check-out', '/employee/attendance', 'attend', function(){
+  return appbar('Check-in / Check-out') +
+  '<div class="hero" style="margin-top:10px"><div class="kicker"><i></i> Vasai HQ · Geofence verified</div><div class="clock" id="live-clock">09:41:07</div><div class="hsub" id="checkin-status">'+(state.checkedIn?'You are checked in. Have a productive day.':'You haven\u2019t checked in yet today')+'</div>' +
+  '<button class="hero-btn'+(state.checkedIn?' out':'')+'" id="checkin-btn">'+(state.checkedIn?'Check Out':'Check In Now')+'</button>' +
+  '<div class="hero-meta"><div><b>'+(state.checkInAt?state.checkInAt.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):'—')+'</b><span>Checked in</span></div><div><b>9:00 AM</b><span>Shift start</span></div><div><b id="worked-today">—</b><span>Worked</span></div></div></div>' +
+  secLabel('How it works') + '<div class="card" style="padding:16px"><div class="tl">' +
+  '<div class="tl-it"><div class="tt1">Location verified</div><div class="tt2">Within 300 m of Vasai HQ geofence.</div></div>' +
+  '<div class="tl-it"><div class="tt1">Grace period · 15 minutes</div><div class="tt2">Check-ins until 9:15 AM count as on time.</div></div>' +
+  '<div class="tl-it"><div class="tt1">Missed a punch?</div><div class="tt2">Raise a correction request — your manager reviews it the same day.</div></div></div></div>' +
+  '<div class="btn-row" style="margin-top:14px"><button class="btn-big btn-soft" data-nav="att-calendar">My Calendar</button><button class="btn-big btn-forest" data-nav="my-attendance">My History</button></div>';
+});
+
+/* ---------- 18 Attendance Calendar ---------- */
+def('att-calendar', 18, 'Attendance Calendar', '/employee/attendance/calendar', 'attend', function(){
+  return appbar('Attendance Calendar') +
+  '<p class="page-sub">November 2026 · tap a day to see its detail.</p><div style="height:12px"></div>' +
+  '<div class="card">'+novCal(state.calSel, {14:'l',21:'a'}) +
+  '<div style="display:flex;gap:14px;padding:0 16px 14px;font-size:11px;color:var(--muted);font-weight:600;flex-wrap:wrap"><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--emerald);margin-right:5px"></i>Present</span><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:5px"></i>Leave</span><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:5px"></i>Absent</span><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#C9CFCB;margin-right:5px"></i>Weekly off</span></div></div>' +
+  '<div id="cal-detail" style="margin-top:14px"></div>' +
+  '<div class="tiles">'+divTile('22','Present days','Nov 2026','up')+divTile('92%','Attendance','Above team avg','up')+'</div>';
+});
+
+/* ---------- 19 Correction Requests ---------- */
+def('att-corrections', 19, 'Correction Requests', '/admin/attendance/corrections', 'attend', function(){
+  return appbar('Corrections') +
+  '<p class="page-sub">Review missed-punch and correction requests. Decisions update the register instantly.</p><div style="height:14px"></div>' +
+  '<div id="corr-list">' + CORRECTIONS.map(function(c,i){
+    return '<div class="card" style="padding:15px 16px;margin-bottom:11px"><div style="display:flex;gap:11px;align-items:center">'+avatar(c.name,40)+'<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:600">'+c.name+' <span style="color:var(--faint);font-weight:500;font-size:12px">· '+c.date+'</span></div><div style="font-size:12.5px;color:var(--muted);font-weight:500">'+c.type+' · '+c.id+'</div></div>'+badge(c.status)+'</div>' +
+    '<p style="font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.5">'+c.detail+'</p>' +
+    (c.status==='Pending' ? '<div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end"><button class="pill-btn no" data-corr-no="'+i+'">Reject</button><button class="pill-btn ok" data-corr-ok="'+i+'">Approve</button></div>' : '') + '</div>';
+  }).join('') + '</div>';
+});
+
+/* ---------- 20 Attendance Reports ---------- */
+def('att-reports', 20, 'Attendance Reports', '/admin/attendance/reports', 'attend', function(){
+  return appbar('Attendance Reports') +
+  '<p class="page-sub">Monthly summaries, exceptions and exports.</p>' +
+  '<div class="tiles">'+divTile('88.5%','Avg attendance','November 2026','up')+divTile('14','Exception days','Late + absent','warn')+divTile('9,640h','Total hours','All departments','up')+divTile('3','Repeat absentees','Needs follow-up','bad')+'</div>' +
+  secLabel('By department') + '<div class="card" style="padding:16px">'+bars([['Sales',86,'86%'],['Operations',91,'91%'],['Marketing',84,'84%'],['Finance',95,'95%'],['Technology',89,'89%'],['Human Resources',97,'97%']])+'</div>' +
+  secLabel('Export') + groupRows(
+    '<button class="row" data-act="export-att"><span class="row-ic" style="background:#1E7F5C">'+IC.file+'</span><div class="grow"><div class="t1">November summary (CSV)</div><div class="t2">Employee-wise days, hours, exceptions</div></div>'+IC.download+'</button>' +
+    '<button class="row" data-act="export-att"><span class="row-ic" style="background:#2563C9">'+IC.file+'</span><div class="grow"><div class="t1">Exception report (PDF)</div><div class="t2">Late, absent and correction history</div></div>'+IC.download+'</button>' +
+    '<button class="row" data-act="export-att"><span class="row-ic" style="background:#102B25">'+IC.file+'</span><div class="grow"><div class="t1">Payroll attendance input</div><div class="t2">LOP days per employee for payroll</div></div>'+IC.download+'</button>');
+});
+</script>
+<script>
+/* ---------- 21 Payroll Dashboard ---------- */
+def('pay-dashboard', 21, 'Payroll Dashboard', '/admin/payroll', 'more', function(){
+  return appbar('Payroll') +
+  '<p class="page-sub">November 2026 · maker–checker protected</p>' +
+  '<div class="hero"><div class="kicker">Gross payroll · Nov 2026</div><div class="clock" style="font-size:36px">₹32.8L</div><div class="hsub">52 people · deductions ₹2.74L (PF · TDS · PT) · net ₹30.1L</div>' +
+  '<div class="hero-meta"><div><b>46</b><span>Payslips out</span></div><div><b>6</b><span>In draft</span></div><div><b>2</b><span>Exceptions</span></div></div></div>' +
+  '<div class="tiles">' +
+    divTile('₹30.1L','Net payable','After deductions','up') +
+    divTile('Step 3 of 4','Run status','Approval pending','warn') +
+  '</div>' +
+  secLabel('Payroll flow') + groupRows(
+    navRow('brief','#2563C9','Salary Structure','Components & employee mapping','pay-structure') +
+    navRow('refresh','#1E7F5C','Monthly Processing','Prepare & review the Nov run','pay-run') +
+    navRow('shield','#9A6B12','Payroll Approval','Maker–checker review','pay-approval') +
+    navRow('file','#102B25','Payslip Management','Generate, publish & search','pay-payslips') +
+    navRow('report','#6D4FA1','Payroll Reports','Period & department summaries','pay-reports'));
+});
+
+/* ---------- 22 Salary Structure ---------- */
+def('pay-structure', 22, 'Salary Structure', '/admin/payroll/structure', 'more', function(){
+  return appbar('Salary Structure') +
+  '<p class="page-sub">Standard structure · effective 01 Apr 2026 · mapped to all full-time employees.</p><div style="height:14px"></div>' +
+  secLabel('Earnings · on ₹85,000 CTC').replace('sec-label','sec-label" style="margin-top:0') +
+  '<div class="card" style="padding:6px 16px 10px">' +
+  [['Basic salary',42500],['HRA · 50% of basic',21250],['Special allowance',15250],['Conveyance',3000],['Medical allowance',3000]].map(function(r){
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--line2)"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px"><span style="font-weight:500;color:var(--ink2)">'+r[0]+'</span><b>₹'+r[1].toLocaleString('en-IN')+'</b></div><div class="progress"><i data-w="'+Math.round(r[1]/425)+'"></i></div></div>';
+  }).join('') +
+  '<div style="display:flex;justify-content:space-between;padding:12px 0 4px;font-size:13.5px"><span style="color:var(--muted);font-weight:500">Employer PF + gratuity</span><b>₹5,940 / mo</b></div></div>' +
+  secLabel('Deductions') + kvCard([['Employee PF','12% of basic'],['Professional tax','₹200 / mo'],['TDS','As per slab & declarations'],['LOP','Pro-rata on paid days']]) +
+  '<button class="btn-big btn-line" style="margin-top:14px" data-act="soon">Edit Structure</button>';
+});
+
+/* ---------- 23 Employee Salary Details ---------- */
+def('pay-emp-salary', 23, 'Employee Salary Details', '/admin/payroll/employees/:id', 'more', function(p){
+  var e = empById(p) || EMP[0];
+  return appbar('Salary Details') +
+  '<div class="alert amber show" style="margin-top:6px">'+IC.lock+'<span>Restricted — visible to Finance &amp; Admin only. This view is audit-logged.</span></div>' +
+  '<div style="display:flex;gap:12px;align-items:center;padding:2px 0 4px">'+avatar(e.name,48)+'<div><div style="font-size:16.5px;font-weight:700;letter-spacing:-.02em">'+e.name+'</div><div class="page-sub" style="margin-top:1px">'+e.role+' · '+e.dept+'</div></div></div>' +
+  '<div class="hero" style="margin-top:12px"><div class="kicker">Annual CTC</div><div class="clock" style="font-size:34px">₹10.2L</div><div class="hsub">Effective 01 Apr 2026 · last revised +8% in Apr 2026</div></div>' +
+  secLabel('Monthly breakdown') + kvCard([['Basic','₹42,500'],['HRA','₹21,250'],['Special allowance','₹15,250'],['Conveyance + medical','₹6,000'],['Gross earnings','₹85,000'],['PF (employee)','− ₹5,100'],['Professional tax','− ₹200'],['TDS','− ₹4,300'],['Net pay','₹75,400']]) +
+  '<div class="btn-row" style="margin-top:14px"><button class="btn-big btn-soft" data-nav="pay-slip-view" data-param="'+e.id+'">Latest Payslip</button><button class="btn-big btn-forest" data-nav="pay-structure">Structure</button></div>';
+});
+
+/* ---------- 24 Monthly Payroll Processing ---------- */
+def('pay-run', 24, 'Monthly Payroll Processing', '/admin/payroll/runs/new', 'more', function(){
+  var steps = ['Attendance','Inputs','Review','Approval'];
+  var stepHtml = '<div style="display:flex;gap:6px;margin:14px 0 4px">' + steps.map(function(s,i){
+    var n = i+1, on = n<=state.runStep;
+    return '<div style="flex:1;text-align:center"><div style="height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;'+(on?'background:var(--forest);color:#fff':'background:rgba(118,128,122,.13);color:var(--muted)')+'">'+(n<state.runStep?'✓ ':n+'. ')+s+'</div></div>';
+  }).join('') + '</div>';
+  var body = '';
+  if (state.runStep===1) body = kvCard([['Payable days','26 of 26'],['Present','22 days avg'],['LOP cases','2 employees'],['Corrections pending','0 — register locked']]) + '<p class="hint" style="font-size:12.5px;color:var(--muted);font-weight:500;margin-top:10px;line-height:1.5">Attendance for November is finalised and locked. Any change needs a correction approval.</p>';
+  if (state.runStep===2) body = kvCard([['Overtime','14 employees · 62 hrs'],['Arrears','1 · Kavya Nair joining bonus'],['Leave encashment','0'],['Loan recovery','2 employees · ₹18,000']]);
+  if (state.runStep===3) body = kvCard([['Gross','₹32,84,000'],['Deductions','− ₹2,74,300'],['Net payable','₹30,09,700'],['Exceptions','2 — review before approval'],['Headcount','52 (46 full-time · 6 contract)']]);
+  if (state.runStep===4) body = successBlock('Ready for approval','The November run is calculated and locked for edits. Send it to the checker for maker–checker approval.') ;
+  return appbar('Payroll Run · Nov 2026') + stepHtml + '<div style="height:10px"></div>' + body +
+  '<div class="btn-row" style="margin-top:16px">' +
+    (state.runStep>1 ? '<button class="btn-big btn-soft" data-act="run-back">Back</button>' : '') +
+    (state.runStep<4 ? '<button class="btn-big btn-emerald" data-act="run-next">Continue</button>' : '<button class="btn-big btn-emerald" data-nav="pay-approval">Send for Approval</button>') +
+  '</div>';
+});
+
+/* ---------- 25 Payroll Approval ---------- */
+def('pay-approval', 25, 'Payroll Approval', '/admin/payroll/runs/:id/approval', 'more', function(){
+  return appbar('Payroll Approval') +
+  '<div class="alert amber show" style="margin-top:6px">'+IC.shield+'<span>Maker–checker: Sneha Iyer prepared this run. A different person must approve it.</span></div>' +
+  kvCard([['Run','NOV-2026 · Monthly'],['Prepared by','Sneha Iyer (Maker)'],['Gross','₹32,84,000'],['Deductions','− ₹2,74,300'],['Net payable','₹30,09,700'],['Headcount','52 employees']]) +
+  secLabel('Exceptions (2)') + groupRows(
+    '<div class="row"><span class="row-ic" style="background:#C93A2B">'+IC.alert+'</span><div class="grow"><div class="t1">Arjun Desai — 3 LOP days</div><div class="t2">Absent without approved leave</div></div>'+badge('Pending')+'</div>' +
+    '<div class="row"><span class="row-ic" style="background:#9A6B12">'+IC.alert+'</span><div class="grow"><div class="t1">Kavya Nair — joining bonus</div><div class="t2">₹25,000 one-time arrear added</div></div>'+badge('Pending')+'</div>') +
+  secLabel('Approval history') + '<div class="card" style="padding:16px"><div class="tl"><div class="tl-it"><div class="tt1">Run prepared &amp; submitted</div><div class="tt2">Sneha Iyer · 28 Nov, 9:02 AM</div></div><div class="tl-it"><div class="tt1">Attendance locked</div><div class="tt2">System · 27 Nov, 11:59 PM</div></div></div></div>' +
+  '<div class="btn-row" style="margin-top:16px"><button class="btn-big btn-soft" data-act="pay-return">Return</button><button class="btn-big btn-emerald" data-act="pay-approve">Approve Run</button></div>';
+});
+
+/* ---------- 26 Payslip Management ---------- */
+function slipRows(){
+  return SLIPS.map(function(s,i){
+    return '<div class="row">'+avatar(s[0],36)+'<div class="grow"><div class="t1">'+s[0]+'</div><div class="t2">Net ₹'+s[1].toLocaleString('en-IN')+' · Nov 2026</div></div>'+badge(state.slipPub?'Published':s[2])+'<button class="pill-btn no" data-slip="'+i+'" style="display:flex;align-items:center;gap:5px">'+IC.download+'PDF</button></div>';
+  }).join('');
+}
+def('pay-payslips', 26, 'Payslip Management', '/admin/payroll/payslips', 'more', function(){
+  return appbar('Payslips') +
+  '<div class="searchbar" style="margin-top:4px">'+IC.search+'<input type="search" placeholder="Search employee" id="slip-search" /></div>' +
+  '<p class="page-sub" style="margin-top:12px">November 2026 · generate, publish and search payslips.</p>' +
+  '<button class="btn-big btn-emerald" id="publish-btn" style="margin-top:12px">'+(state.slipPub?'All Payslips Published':'Publish All Payslips')+'</button>' +
+  '<div style="height:14px"></div><div class="group" id="slip-list">'+slipRows()+'</div>' +
+  '<button class="btn-big btn-line" style="margin-top:14px" data-nav="my-payslips">View as employee</button>';
+});
+
+/* ---------- 27 Individual Payslip ---------- */
+def('pay-slip-view', 27, 'Payslip', '/employee/payroll/:id', 'more', function(p){
+  var e = empById(p) || EMP[0];
+  return appbar('Payslip · Nov 2026') +
+  '<div class="card" style="padding:18px 16px">' +
+  '<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:16px;font-weight:800;letter-spacing:-.02em">PropGrandeur Realty LLP</div><div style="font-size:12px;color:var(--muted);font-weight:500;margin-top:2px">Vasai, Maharashtra · Payslip for November 2026</div></div><span class="badge green plain">Paid</span></div>' +
+  '<div style="border-top:1px solid var(--line2);margin-top:14px;padding-top:12px">' +
+  [['Employee', e.name+' · '+e.id],['Designation', e.role],['Paid days','26 / 26'],['Bank','HDFC ····4821']].map(function(r){ return '<div class="kv"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'; }).join('') + '</div></div>' +
+  secLabel('Earnings') + kvCard([['Basic','₹42,500'],['HRA','₹21,250'],['Special allowance','₹15,250'],['Conveyance + medical','₹6,000'],['Gross','₹85,000']]) +
+  secLabel('Deductions') + kvCard([['PF (employee)','− ₹5,100'],['Professional tax','− ₹200'],['TDS','− ₹4,300'],['Total deductions','− ₹9,600']]) +
+  '<div class="hero" style="margin-top:16px;padding:18px 20px"><div class="kicker">Net pay · Nov 2026</div><div class="clock" style="font-size:32px;margin:8px 0 2px">₹75,400</div><div class="hsub">Credited on 30 Nov 2026</div></div>' +
+  '<button class="btn-big btn-forest" style="margin-top:14px" data-act="dl-slip">'+IC.download+' Download PDF</button>';
+});
+
+/* ---------- 28 Payroll Reports ---------- */
+def('pay-reports', 28, 'Payroll Reports', '/admin/payroll/reports', 'more', function(){
+  return appbar('Payroll Reports') +
+  '<p class="page-sub">Period, department and employee summaries.</p>' +
+  '<div class="tiles">'+divTile('₹1.94 Cr','FY payroll YTD','Apr – Nov 2026','up')+divTile('₹32.8L','Nov gross','+2.1% vs Oct','up')+divTile('₹2.74L','Nov deductions','PF · TDS · PT','up')+divTile('52','Paid headcount','46 FT · 6 contract','up')+'</div>' +
+  secLabel('Cost by department') + '<div class="card" style="padding:16px">'+bars([['Sales',100,'₹8.4L'],['Technology',82,'₹6.9L'],['Operations',74,'₹6.2L'],['Finance',58,'₹4.9L'],['Marketing',44,'₹3.7L'],['Human Resources',32,'₹2.7L']])+'</div>' +
+  secLabel('Export') + groupRows(
+    '<button class="row" data-act="export-pay"><span class="row-ic" style="background:#1E7F5C">'+IC.file+'</span><div class="grow"><div class="t1">Bank transfer file</div><div class="t2">Net pay per account · Nov 2026</div></div>'+IC.download+'</button>' +
+    '<button class="row" data-act="export-pay"><span class="row-ic" style="background:#2563C9">'+IC.file+'</span><div class="grow"><div class="t1">PF &amp; TDS statement</div><div class="t2">Statutory summary for filing</div></div>'+IC.download+'</button>' +
+    '<button class="row" data-act="export-pay"><span class="row-ic" style="background:#102B25">'+IC.file+'</span><div class="grow"><div class="t1">Register (Form 16 data)</div><div class="t2">Employee-wise annual earnings</div></div>'+IC.download+'</button>');
+});
+
+/* ---------- 29 Task Dashboard ---------- */
+def('task-dashboard', 29, 'Task Dashboard', '/admin/tasks/dashboard', 'tasks', function(){
+  return appbar('Task Dashboard') +
+  '<div class="tiles" style="margin-top:6px">' +
+    divTile('24','Open tasks','Across 6 projects','up') +
+    divTile('3','Overdue','Oldest · 3 days','bad','var(--red)') +
+    divTile('68%','Completed this week','17 of 25 due','up') +
+    divTile('5','In review','Waiting on managers','warn') +
+  '</div>' +
+  secLabel('Workload by person') + '<div class="card" style="padding:16px">'+bars([['Arjun Desai',90,'6 tasks','red'],['Sneha Iyer',70,'5 tasks'],['Rohan Verma',55,'4 tasks'],['Ananya Gupta',45,'3 tasks'],['Meera Joshi',30,'2 tasks']])+'</div>' +
+  secLabel('Status mix') + '<div class="card" style="padding:16px">'+bars([['To Do',38,'9'],['In Progress',42,'10'],['Submitted',20,'5','blue'],['In Review',20,'5','gold'],['Completed',64,'16 tasks done']])+'</div>' +
+  '<div class="btn-row" style="margin-top:14px"><button class="btn-big btn-soft" data-nav="task-board">Kanban Board</button><button class="btn-big btn-forest" data-nav="task-all">All Tasks</button></div>';
+});
+
+/* ---------- 30 All Tasks ---------- */
+function taskCards(){
+  var list = TASKS.filter(function(t){ return state.taskFilter==='All' || t.status===state.taskFilter; });
+  if (!list.length) return '<div class="empty-note">Nothing here right now.</div>';
+  return list.map(function(t){
+    var idx = TASKS.indexOf(t);
+    return '<button class="task" data-nav="task-details" data-param="'+idx+'"><div class="tt">'+t.title+'</div><div class="tm">'+avatar(t.who,20)+' '+t.who+' · <span style="'+(t.overdue?'color:var(--red);font-weight:700':'')+'">'+t.due+'</span></div><div class="foot">'+badge(t.status)+priBadge(t.pri)+'<span class="badge grey plain">'+t.proj+'</span></div></button>';
+  }).join('');
+}
+def('task-all', 30, 'All Tasks', '/admin/tasks', 'tasks', function(){
+  return headBlock('Tasks', TASKS.length+' shown · filter by status', addBtn('task-create')) +
+  '<div class="seg scrollx" id="task-seg">'+['All','To Do','In Progress','Submitted','In Review','Completed'].map(function(f){ return '<button data-tf="'+f+'" class="'+(state.taskFilter===f?'on':'')+'">'+f+'</button>'; }).join('')+'</div>' +
+  '<div style="height:16px"></div><div id="task-list">'+taskCards()+'</div>' +
+  '<button class="btn-big btn-line" data-nav="task-dashboard">Task Dashboard &amp; Workload</button>';
+});
+
+/* ---------- 31 Create Task ---------- */
+def('task-create', 31, 'Create New Task', '/admin/tasks/new', 'tasks', function(){
+  return appbar('New Task') +
+  '<p class="page-sub">Title, description, assignee, priority and due date.</p><div style="height:16px"></div>' +
+  '<form id="add-task-form" novalidate>' +
+  fieldHtml('Task title', inp('nt-title','','What needs to be done?')) +
+  fieldHtml('Description', '<textarea class="inp" id="nt-desc" placeholder="Add context, links or acceptance criteria…"></textarea>') +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Assignee', sel('nt-who', EMP.slice(0,10).map(function(e){ return e.name; }))) +
+    fieldHtml('Priority', sel('nt-pri', ['Low','Medium','High'], 'Medium')) +
+  '</div>' +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Due date', inp('nt-due','2026-12-02','','date')) +
+    fieldHtml('Project', sel('nt-proj', ['General','VANN · DGS Group','Finance','Marketing','Technology','Onboarding','Operations'])) +
+  '</div>' +
+  fieldHtml('Attachment', '<button type="button" class="btn-big btn-line" style="height:48px;font-size:14px" data-act="attach">Attach a file</button>', 'PDF, image or document up to 10 MB.') +
+  '<button class="btn-big btn-emerald" type="submit">Create &amp; Assign</button></form>';
+});
+
+/* ---------- 32 Task Details ---------- */
+def('task-details', 32, 'Task Details', '/admin/tasks/:id', 'tasks', function(p){
+  var t = TASKS[+p] || TASKS[0]; var idx = TASKS.indexOf(t);
+  var next = {'To Do':'In Progress','In Progress':'Submitted','Submitted':'In Review','In Review':'Completed','Completed':'To Do'}[t.status];
+  return appbar('Task Details', '<button class="bar-act" data-nav="task-edit" data-param="'+idx+'" aria-label="Edit task">'+IC.sliders+'</button>') +
+  '<span class="badge grey plain">'+t.id+' · '+t.proj+'</span>' +
+  '<h2 style="font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.3;margin-top:10px">'+t.title+'</h2>' +
+  '<p style="font-size:14px;color:var(--ink2);line-height:1.6;margin-top:10px">'+t.desc+'</p>' +
+  '<div style="height:14px"></div>' + kvCard([['Assignee', t.who],['Priority', t.pri],['Due', t.due],['Status', t.status],['Project', t.proj]]) +
+  secLabel('Comments & activity') +
+  (t.comments.length ? '<div class="group">' + t.comments.map(function(c){
+    return '<div class="row" style="align-items:flex-start">'+avatar(c[0],34)+'<div class="grow"><div class="t1">'+c[0]+' <span style="color:var(--faint);font-weight:500;font-size:11.5px">· '+c[2]+'</span></div><div class="t2 wrap" style="margin-top:2px">'+c[1]+'</div></div></div>';
+  }).join('') + '</div>' : '<div class="empty-note">No comments yet.</div>') +
+  '<form id="task-comment" style="margin-top:12px"><div class="field" style="margin-bottom:10px"><textarea class="inp" id="tc-text" placeholder="Add a comment…" style="min-height:56px"></textarea></div><button class="btn-big btn-soft" type="submit" style="height:46px;font-size:14px">Post Comment</button></form>' +
+  '<div class="btn-row" style="margin-top:14px"><button class="btn-big btn-soft" data-nav="task-review" data-param="'+idx+'">Review</button><button class="btn-big btn-emerald" data-act="task-advance" data-param="'+idx+'">Move to '+next+'</button></div>';
+});
+
+/* ---------- 33 Edit Task ---------- */
+def('task-edit', 33, 'Edit Task', '/admin/tasks/:id/edit', 'tasks', function(p){
+  var t = TASKS[+p] || TASKS[0]; var idx = TASKS.indexOf(t);
+  return appbar('Edit Task') +
+  '<p class="page-sub">Updating '+t.id+' · changes notify the assignee.</p><div style="height:16px"></div>' +
+  '<form id="edit-task-form" data-idx="'+idx+'" novalidate>' +
+  fieldHtml('Task title', inp('et-title', t.title)) +
+  fieldHtml('Description', '<textarea class="inp" id="et-desc">'+t.desc+'</textarea>') +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Assignee', sel('et-who', EMP.slice(0,10).map(function(e){ return e.name; }), t.who)) +
+    fieldHtml('Priority', sel('et-pri', ['Low','Medium','High'], t.pri)) +
+  '</div>' +
+  fieldHtml('Status', sel('et-status', ['To Do','In Progress','Submitted','In Review','Completed'], t.status)) +
+  '<button class="btn-big btn-emerald" type="submit">Save Changes</button></form>' +
+  '<button class="btn-big btn-line" style="margin-top:10px;color:var(--red)" data-act="task-delete" data-param="'+idx+'">Delete Task</button>';
+});
+
+/* ---------- 34 Kanban Board ---------- */
+def('task-board', 34, 'Kanban Board', '/admin/tasks/board', 'tasks', function(){
+  var cols = ['To Do','In Progress','Submitted','In Review','Completed'];
+  var inCol = TASKS.filter(function(t){ return t.status===state.boardCol; });
+  return appbar('Kanban Board') +
+  '<p class="page-sub">Five stages — switch a column to see its cards, tap a card to move it.</p>' +
+  '<div class="seg scrollx" id="board-seg">'+cols.map(function(c){ var n = TASKS.filter(function(t){ return t.status===c; }).length; return '<button data-bcol="'+c+'" class="'+(state.boardCol===c?'on':'')+'">'+c+' · '+n+'</button>'; }).join('')+'</div>' +
+  '<div style="height:14px"></div><div id="board-list">' +
+  (inCol.length ? inCol.map(function(t){
+    return '<div class="task"><div class="tt">'+t.title+'</div><div class="tm">'+avatar(t.who,20)+' '+t.who+' · '+t.due+'</div><div class="foot">'+priBadge(t.pri)+'<span class="badge grey plain">'+t.proj+'</span><span style="margin-left:auto"></span><button class="pill-btn ok" data-bmove="'+TASKS.indexOf(t)+'">Move →</button></div></div>';
+  }).join('') : '<div class="empty-note">This column is empty.</div>') + '</div>';
+});
+
+/* ---------- 35 Task Review ---------- */
+def('task-review', 35, 'Task Review & Approval', '/admin/tasks/:id/review', 'tasks', function(p){
+  var t = TASKS[+p] || TASKS[1]; var idx = TASKS.indexOf(t);
+  return appbar('Review Task') +
+  '<span class="badge grey plain">'+t.id+' · '+t.proj+'</span>' +
+  '<h2 style="font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-top:10px">'+t.title+'</h2>' +
+  '<div style="height:12px"></div>' + kvCard([['Submitted by', t.who],['Due', t.due],['Current status', t.status]]) +
+  secLabel('Evidence submitted') + groupRows(
+    '<div class="row"><span class="row-ic" style="background:#1E7F5C">'+IC.file+'</span><div class="grow"><div class="t1">Work-summary.pdf</div><div class="t2">Attached · 28 Nov, 10:04 AM</div></div>'+IC.chev+'</div>' +
+    '<div class="row"><span class="row-ic" style="background:#2563C9">'+IC.file+'</span><div class="grow"><div class="t1">Screenshot — final output</div><div class="t2">PNG · 28 Nov, 10:05 AM</div></div>'+IC.chev+'</div>') +
+  '<form id="review-form" data-idx="'+idx+'" style="margin-top:16px" novalidate>' +
+  fieldHtml('Feedback', '<textarea class="inp" id="rv-text" placeholder="Required when returning a task…"></textarea>') +
+  '<div class="btn-row"><button class="btn-big btn-soft" type="button" data-act="task-return" data-param="'+idx+'">Return</button><button class="btn-big btn-emerald" type="submit">Approve</button></div></form>';
+});
+
+/* ---------- 36 Daily Work Report ---------- */
+def('work-report', 36, 'Daily Work Report', '/employee/work-report', 'tasks', function(){
+  return appbar('Daily Work Report') +
+  '<p class="page-sub">Saturday, 28 November 2026 · submit before 7:00 PM.</p><div style="height:16px"></div>' +
+  '<form id="wr-form" novalidate>' +
+  fieldHtml('Hours worked', sel('wr-hours', ['8.5 hours','9 hours','9.5 hours','10 hours'], '9.5 hours')) +
+  fieldHtml('What did you work on?', '<textarea class="inp" id="wr-done" placeholder="Meetings, site visits, deliverables…"></textarea>') +
+  fieldHtml('Blockers (optional)', '<textarea class="inp" id="wr-block" placeholder="Anything you are waiting on?" style="min-height:56px"></textarea>') +
+  fieldHtml('Tomorrow\u2019s plan', '<textarea class="inp" id="wr-next" placeholder="Top 1–3 things for tomorrow" style="min-height:56px"></textarea>') +
+  '<button class="btn-big btn-emerald" type="submit">Submit Report</button></form>' +
+  secLabel('This week') + groupRows(['27 Nov · 9h 15m','26 Nov · 9h 30m','25 Nov · 9h 05m','24 Nov · On leave'].map(function(d){
+    return '<div class="row"><span class="row-ic" style="background:#1E7F5C">'+IC.check+'</span><div class="grow"><div class="t1">'+d+'</div><div class="t2">Report submitted</div></div>'+badge('Submitted')+'</div>';
+  }).join(''));
+});
+
+/* ---------- 37 Leave Dashboard ---------- */
+def('leave-dashboard', 37, 'Leave Dashboard', '/admin/leaves/dashboard', 'leaves', function(){
+  return appbar('Leave Dashboard') +
+  '<div class="tiles" style="margin-top:6px">' +
+    divTile(String(LEAVES.filter(function(l){return l.status==='Pending';}).length),'Pending approvals','Decide today','warn') +
+    divTile('12','Leaves this month','Across all teams','up') +
+    divTile('4','On leave next week','8 – 12 Dec','up') +
+    divTile('18','Avg balance days','Per employee','up') +
+  '</div>' +
+  secLabel('Pending approvals') + '<div class="group" id="home-approvals">'+approvalRows()+'</div>' +
+  secLabel('Upcoming absences') + groupRows(
+    '<div class="row">'+avatar('Meera Joshi',38)+'<div class="grow"><div class="t1">Meera Joshi</div><div class="t2">Earned Leave · 08 – 12 Dec</div></div>'+badge('Approved')+'</div>' +
+    '<div class="row">'+avatar('Dev Patel',38)+'<div class="grow"><div class="t1">Dev Patel</div><div class="t2">Casual Leave · 01 Dec</div></div>'+badge('Pending')+'</div>') +
+  '<div class="btn-row" style="margin-top:14px"><button class="btn-big btn-soft" data-nav="leave-calendar">Team Calendar</button><button class="btn-big btn-forest" data-nav="leave-balances">Balances</button></div>';
+});
+
+/* ---------- 38 Leave Applications ---------- */
+function leaveCards(){
+  return LEAVES.map(function(l,i){
+    return '<button class="card press" data-nav="leave-details" data-param="'+l.id+'" style="display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:11px"><div style="display:flex;gap:11px;align-items:center">'+avatar(l.name,40)+'<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:600;letter-spacing:-.012em">'+l.name+'</div><div style="font-size:12.5px;color:var(--muted);font-weight:500">'+l.type+' · '+l.dates+'</div></div>'+badge(l.status)+'</div>' +
+    '<p style="font-size:13px;color:var(--ink2);margin-top:11px;line-height:1.5">\u201C'+l.reason+'\u201D</p>' +
+    '<div style="display:flex;gap:8px;margin-top:11px"><span class="badge grey plain">'+l.days+(l.days>1?' days':' day')+'</span><span class="badge gold plain">'+l.balance+'</span><span class="badge grey plain">'+l.id+'</span></div></button>';
+  }).join('');
+}
+def('leave-apps', 38, 'Leave Applications', '/admin/leaves', 'leaves', function(){
+  return headBlock('Leaves','Applications & approvals', addBtn('leave-apply')) +
+  '<div class="seg" id="leave-seg"><button class="on">All</button><button data-nav="leave-dashboard">Dashboard</button><button data-nav="leave-balances">Balances</button></div>' +
+  '<div style="height:16px"></div><div id="leave-list">'+leaveCards()+'</div>';
+});
+
+/* ---------- 39 Apply for Leave ---------- */
+def('leave-apply', 39, 'Apply for Leave', '/employee/leaves/apply', 'leaves', function(){
+  return appbar('Apply for Leave') +
+  '<p class="page-sub">Your manager gets the request instantly.</p><div style="height:14px"></div>' +
+  '<div class="card" style="padding:14px 16px;display:flex;gap:10px;text-align:center"><div style="flex:1"><b style="font-size:17px">12</b><div style="font-size:11px;color:var(--muted);font-weight:600">Casual left</div></div><div style="flex:1"><b style="font-size:17px">6</b><div style="font-size:11px;color:var(--muted);font-weight:600">Sick left</div></div><div style="flex:1"><b style="font-size:17px">14</b><div style="font-size:11px;color:var(--muted);font-weight:600">Earned left</div></div></div>' +
+  '<div style="height:16px"></div><form id="lv-form" novalidate>' +
+  fieldHtml('Leave type', sel('lv-type', ['Casual Leave','Sick Leave','Earned Leave','Unpaid Leave'])) +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('From', inp('lv-from','2026-12-10','','date')) +
+    fieldHtml('To', inp('lv-to','2026-12-11','','date')) +
+  '</div>' +
+  fieldHtml('Reason', '<textarea class="inp" id="lv-reason" placeholder="A short reason…"></textarea>') +
+  fieldHtml('Attachment (optional)', '<button type="button" class="btn-big btn-line" style="height:48px;font-size:14px" data-act="attach">Attach medical note / document</button>') +
+  '<button class="btn-big btn-emerald" type="submit">Submit Application</button></form>';
+});
+
+/* ---------- 40 Leave Details ---------- */
+def('leave-details', 40, 'Leave Details', '/admin/leaves/:id', 'leaves', function(p){
+  var l = leaveById(p) || LEAVES[1];
+  return appbar('Leave Details', '<span></span>') +
+  '<div style="display:flex;gap:12px;align-items:center;padding:6px 0 2px">'+avatar(l.name,48)+'<div style="flex:1;min-width:0"><div style="font-size:16.5px;font-weight:700;letter-spacing:-.02em">'+l.name+'</div><div class="page-sub" style="margin-top:1px">'+l.type+' · '+l.id+'</div></div>'+badge(l.status)+'</div>' +
+  '<div style="height:12px"></div>' + kvCard([['Dates', l.dates+' 2026'],['Duration', l.days+(l.days>1?' days':' day')],['Reason', l.reason],['Applied on', l.applied],['Balance after', l.balance],['Cover during leave','Team rota — no clashes']]) +
+  secLabel('Approval history') + '<div class="card" style="padding:16px"><div class="tl">' +
+    l.history.map(function(h){ return '<div class="tl-it"><div class="tt1">'+h[0]+'</div><div class="tt2">'+h[1]+'</div></div>'; }).join('') + '</div></div>' +
+  (l.status==='Pending' ? '<button class="btn-big btn-forest" style="margin-top:16px" data-nav="leave-approval" data-param="'+l.id+'">Decide on this request</button>' : '');
+});
+
+/* ---------- 41 Leave Approval ---------- */
+def('leave-approval', 41, 'Leave Approval', '/admin/leaves/:id/approval', 'leaves', function(p){
+  var l = leaveById(p) || LEAVES[1];
+  return appbar('Decide Leave') +
+  '<div style="display:flex;gap:12px;align-items:center;padding:6px 0 2px">'+avatar(l.name,48)+'<div><div style="font-size:16.5px;font-weight:700;letter-spacing:-.02em">'+l.name+'</div><div class="page-sub" style="margin-top:1px">'+l.type+' · '+l.dates+' · '+l.days+(l.days>1?' days':' day')+'</div></div></div>' +
+  '<p style="font-size:14px;color:var(--ink2);line-height:1.6;margin-top:12px">\u201C'+l.reason+'\u201D</p>' +
+  '<div class="alert green show" style="margin-top:14px">'+IC.check+'<span>No team clashes on these dates. Balance after approval: '+l.balance+'.</span></div>' +
+  '<form id="lv-decide" data-id="'+l.id+'" novalidate>' +
+  fieldHtml('Note (optional)', '<textarea class="inp" id="lv-note" placeholder="Add a note for the employee…" style="min-height:56px"></textarea>') +
+  '<div style="display:flex;flex-direction:column;gap:10px"><button class="btn-big btn-emerald" type="button" data-act="lv-approve" data-param="'+l.id+'">Approve Leave</button>' +
+  '<div class="btn-row"><button class="btn-big btn-soft" type="button" data-act="lv-clarify" data-param="'+l.id+'">Ask Clarification</button><button class="btn-big btn-line" type="button" style="color:var(--red)" data-act="lv-reject" data-param="'+l.id+'">Reject</button></div></div></form>';
+});
+
+/* ---------- 42 Leave Calendar ---------- */
+def('leave-calendar', 42, 'Leave Calendar', '/admin/leaves/calendar', 'leaves', function(){
+  return appbar('Leave Calendar') +
+  '<p class="page-sub">Team absences · December 2026 view on the November calendar below.</p><div style="height:12px"></div>' +
+  '<div class="card">'+novCal(0, {1:'l',8:'l',9:'l',10:'l',11:'l',12:'l'}) +
+  '<div style="display:flex;gap:14px;padding:0 16px 14px;font-size:11px;color:var(--muted);font-weight:600"><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:5px"></i>Someone on leave</span><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#C9CFCB;margin-right:5px"></i>Weekly off</span></div></div>' +
+  secLabel('Who is away') + groupRows(
+    '<div class="row">'+avatar('Vikram Nair',38)+'<div class="grow"><div class="t1">Vikram Nair</div><div class="t2">Casual · 26 – 28 Nov</div></div>'+badge('Approved')+'</div>' +
+    '<div class="row">'+avatar('Meera Joshi',38)+'<div class="grow"><div class="t1">Meera Joshi</div><div class="t2">Earned · 08 – 12 Dec</div></div>'+badge('Pending')+'</div>' +
+    '<div class="row">'+avatar('Dev Patel',38)+'<div class="grow"><div class="t1">Dev Patel</div><div class="t2">Casual · 01 Dec</div></div>'+badge('Pending')+'</div>');
+});
+
+/* ---------- 43 Leave Balances ---------- */
+def('leave-balances', 43, 'Leave Balances', '/admin/leaves/balances', 'leaves', function(){
+  var rows = [['Aarav Mehta',12,6,14],['Priya Sharma',10,6,11],['Rohan Verma',9,6,12],['Sneha Iyer',12,5,15],['Vikram Nair',9,6,9],['Ananya Gupta',11,6,13],['Meera Joshi',8,6,14],['Dev Patel',4,6,10]];
+  return appbar('Leave Balances') +
+  '<p class="page-sub">Entitlements, accruals, usage and adjustments per employee.</p><div style="height:14px"></div>' +
+  rows.map(function(r){
+    var used = 32-(r[1]+r[2]+r[3]-18);
+    return '<div class="card" style="padding:14px 16px;margin-bottom:11px"><div style="display:flex;gap:11px;align-items:center">'+avatar(r[0],38)+'<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:600">'+r[0]+'</div><div style="font-size:12px;color:var(--muted);font-weight:500">Casual '+r[1]+' · Sick '+r[2]+' · Earned '+r[3]+' days left</div></div><button class="pill-btn no" data-act="lv-adjust" data-param="'+r[0]+'">Adjust</button></div><div class="progress" style="margin-top:11px"><i data-w="'+Math.round((r[1]+r[2]+r[3])/50*100)+'"></i></div></div>';
+  }).join('') +
+  '<button class="btn-big btn-line" data-nav="set-leave-policy">Leave Policy Settings</button>';
+});
+</script>
+<script>
+/* ---------- 44 Performance Dashboard ---------- */
+def('perf-dashboard', 44, 'Performance Dashboard', '/admin/performance', 'more', function(){
+  return appbar('Performance') +
+  '<p class="page-sub">H2 2026 cycle · closes 20 December</p>' +
+  '<div class="tiles">' +
+    divTile('68%','Reviews completed','35 of 52 submitted','up') +
+    divTile('4.0','Average rating','Last cycle 3.8','up') +
+    divTile('7','Overdue reviews','Managers reminded','bad') +
+    divTile('92%','Goals on track','Across departments','up') +
+  '</div>' +
+  secLabel('Progress by department') + '<div class="card" style="padding:16px">'+bars([['Sales',82],['Operations',74],['Technology',66],['Marketing',58],['Finance',90],['Human Resources',100]])+'</div>' +
+  '<div class="card" style="margin-top:14px;padding:18px;background:var(--forest);border-color:var(--forest)"><h3 style="color:#fff;font-size:16px;font-weight:700;letter-spacing:-.02em">Cycle closes in 22 days</h3><p style="color:rgba(255,255,255,.62);font-size:13px;font-weight:500;margin:6px 0 14px;line-height:1.5">7 reviews are overdue. Send a gentle reminder to their managers.</p><button class="btn-big btn-gold" style="height:46px;font-size:14.5px" data-act="remind">Send Reminders</button></div>' +
+  secLabel('Explore') + groupRows(
+    navRow('target','#6D4FA1','KPI Management','Role-wise templates & measures','perf-kpis') +
+    navRow('file','#2563C9','New Performance Review','Assessment, ratings & feedback','perf-review-form') +
+    navRow('report','#1E7F5C','Performance Reports','Outcomes & completion','perf-reports'));
+});
+
+/* ---------- 45 Employee Performance Details ---------- */
+def('perf-emp', 45, 'Employee Performance', '/admin/performance/:employeeId', 'more', function(p){
+  var e = empById(p) || EMP[0];
+  return appbar('Performance Details') +
+  '<div style="display:flex;gap:12px;align-items:center;padding:6px 0 2px">'+avatar(e.name,48)+'<div><div style="font-size:16.5px;font-weight:700;letter-spacing:-.02em">'+e.name+'</div><div class="page-sub" style="margin-top:1px">'+e.role+' · '+e.dept+'</div></div></div>' +
+  '<div class="tiles">'+divTile('4.2','Current rating','H2 2026 cycle','up')+divTile('86%','Goals achieved','6 of 7 goals','up')+'</div>' +
+  secLabel('Goals & KPI results') + '<div class="card" style="padding:16px">'+bars([['Revenue / closures',86,'86%'],['Client satisfaction',92,'4.6 / 5'],['Reporting discipline',78,'78%'],['Team collaboration',88,'88%']])+'</div>' +
+  secLabel('Review history') + '<div class="card" style="padding:16px"><div class="tl">' +
+  '<div class="tl-it"><div class="tt1">H1 2026 review · 4.0</div><div class="tt2">Completed 18 Jul 2026 · exceeds expectations on closures</div></div>' +
+  '<div class="tl-it"><div class="tt1">H2 2025 review · 3.8</div><div class="tt2">Completed 20 Dec 2025</div></div>' +
+  '<div class="tl-it"><div class="tt1">Probation review · Passed</div><div class="tt2">'+e.join+'</div></div></div></div>' +
+  '<button class="btn-big btn-forest" style="margin-top:14px" data-nav="perf-review-form">Start H2 Review</button>';
+});
+
+/* ---------- 46 KPI Management ---------- */
+def('perf-kpis', 46, 'KPI Management', '/admin/performance/kpis', 'more', function(){
+  var data = [['Site visits converted','Sales','Closures / visits','30%'],['Client satisfaction score','Sales','CSAT survey','4.5 / 5'],['Task completion rate','All roles','On-time %','90%'],['Attendance regularity','All roles','Present %','95%'],['Content output','Marketing','Pieces / month','12'],['Code quality','Technology','Review score','85%'],['TAT — ticket closure','Operations','Avg hours','24 hrs']];
+  return appbar('KPI Management', addBtn('add-kpi')) +
+  '<p class="page-sub">Role-specific KPI templates and measures.</p><div style="height:14px"></div>' +
+  data.map(function(d){
+    return '<div class="card" style="padding:14px 16px;margin-bottom:11px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="font-size:14.5px;font-weight:600;line-height:1.35">'+d[0]+'</div><span class="badge gold plain">Target '+d[3]+'</span></div><div style="font-size:12.5px;color:var(--muted);font-weight:500;margin-top:5px">'+d[1]+' · measured by '+d[2]+'</div></div>';
+  }).join('');
+});
+
+/* ---------- 47 Performance Review Form ---------- */
+function starRow(label, id){
+  return '<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line2)"><span style="font-size:14px;font-weight:500">'+label+'</span><span class="stars" data-stars="'+id+'">'+[1,2,3,4,5].map(function(n){ return '<button type="button" data-star="'+n+'" style="color:'+(n<=4?'var(--gold)':'#D5DAD6')+';padding:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg></button>'; }).join('')+'</span></div>';
+}
+def('perf-review-form', 47, 'Performance Review', '/admin/performance/reviews/new', 'more', function(){
+  return appbar('New Review') +
+  '<p class="page-sub">H2 2026 · assessment, evidence, ratings and feedback.</p><div style="height:16px"></div>' +
+  '<form id="pr-form" novalidate>' +
+  fieldHtml('Employee', sel('pr-emp', EMP.slice(0,10).map(function(e){ return e.name; }), 'Aarav Mehta')) +
+  '<div class="card" style="padding:4px 16px 8px;margin-bottom:14px">' + starRow('Work quality','q') + starRow('Ownership & initiative','o') + starRow('Communication','c') + starRow('Team collaboration','t') + '</div>' +
+  fieldHtml('Key achievements', '<textarea class="inp" id="pr-ach" placeholder="Evidence-backed wins this cycle…"></textarea>') +
+  fieldHtml('Areas to improve', '<textarea class="inp" id="pr-imp" placeholder="Specific, kind and actionable…" style="min-height:60px"></textarea>') +
+  fieldHtml('Overall rating', sel('pr-overall', ['5 · Exceptional','4 · Exceeds expectations','3 · Meets expectations','2 · Needs improvement','1 · Below expectations'], '4 · Exceeds expectations')) +
+  '<button class="btn-big btn-emerald" type="submit">Submit Review</button></form>';
+});
+
+/* ---------- 48 Employee Goals ---------- */
+def('perf-goals', 48, 'Employee Goals', '/employee/performance/goals', 'more', function(){
+  return appbar('My Goals') +
+  '<p class="page-sub">Assigned goals, due dates and progress — H2 2026.</p><div style="height:14px"></div>' +
+  GOALS.map(function(g){
+    return '<div class="card" style="padding:15px 16px;margin-bottom:11px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="font-size:14.5px;font-weight:600;line-height:1.4">'+g.t+'</div><span class="badge '+(g.pct===100?'green':'blue')+' plain">'+g.pct+'%</span></div><div style="font-size:12.5px;color:var(--muted);font-weight:500;margin:5px 0 10px">Due '+g.due+' · '+g.tag+'</div><div class="progress"><i data-w="'+g.pct+'"></i></div></div>';
+  }).join('') +
+  '<button class="btn-big btn-line" data-act="soon">Add a personal goal</button>';
+});
+
+/* ---------- 49 Performance Reports ---------- */
+def('perf-reports', 49, 'Performance Reports', '/admin/performance/reports', 'more', function(){
+  return appbar('Performance Reports') +
+  '<p class="page-sub">Review outcomes and completion reports.</p>' +
+  '<div class="tiles">'+divTile('68%','Cycle completion','35 of 52 reviews','up')+divTile('4.0','Avg rating','H2 2026 so far','up')+divTile('12','Top rated (4.5+)','Across teams','up')+divTile('3','Need support plans','Rating below 3','warn')+'</div>' +
+  secLabel('Rating distribution') + '<div class="card" style="padding:16px">'+bars([['5 · Exceptional',12,'6 people','gold'],['4 · Exceeds',38,'20 people'],['3 · Meets',34,'18 people','blue'],['2 · Needs work',10,'5 people','gold'],['1 · Below',6,'3 people','red']])+'</div>' +
+  secLabel('Export') + groupRows(
+    '<button class="row" data-act="export-perf"><span class="row-ic" style="background:#6D4FA1">'+IC.file+'</span><div class="grow"><div class="t1">Cycle completion report</div><div class="t2">Who is done, pending and overdue</div></div>'+IC.download+'</button>' +
+    '<button class="row" data-act="export-perf"><span class="row-ic" style="background:#1E7F5C">'+IC.file+'</span><div class="grow"><div class="t1">Rating summary by department</div><div class="t2">For leadership review</div></div>'+IC.download+'</button>');
+});
+
+/* ---------- 50 Employee Dashboard ---------- */
+def('emp-dashboard', 50, 'Employee Dashboard', '/employee/dashboard', 'home', function(){
+  return appbar('My Dashboard') +
+  '<div style="display:flex;gap:12px;align-items:center;padding:4px 0 2px">'+avatar('Prince Kumar',46)+'<div><div class="greet">Saturday, 28 Nov</div><div style="font-size:16.5px;font-weight:700;letter-spacing:-.02em">Prince Kumar</div></div></div>' +
+  '<div class="hero"><div class="kicker"><i></i> Vasai HQ</div><div class="clock" id="live-clock">09:41:07</div><div class="hsub" id="checkin-status">'+(state.checkedIn?'Checked in — shift ends 6:30 PM':'You haven\u2019t checked in yet today')+'</div><button class="hero-btn'+(state.checkedIn?' out':'')+'" id="checkin-btn">'+(state.checkedIn?'Check Out':'Check In Now')+'</button></div>' +
+  '<div class="tiles">' +
+    tile('tasks','#2563C9','var(--blue-soft)','3','My open tasks','1 due today','warn','my-tasks') +
+    tile('cal','#9A6B12','var(--amber-soft)','32','Leave days left','Casual 12 · Earned 14','up','my-leave') +
+    tile('wallet','#1E7F5C','var(--green-soft)','₹75,400','Last net pay','October 2026','up','my-salary') +
+    tile('target','#6D4FA1','var(--violet-soft)','64%','Goals progress','H2 cycle','up','my-performance') +
+  '</div>' +
+  secLabel('Announcements') + groupRows(
+    '<div class="row"><span class="row-ic" style="background:#102B25">'+IC.bell+'</span><div class="grow"><div class="t1" style="white-space:normal">Office closed on 25 Dec for Christmas</div><div class="t2">HR · 26 Nov</div></div></div>' +
+    '<div class="row"><span class="row-ic" style="background:#1E7F5C">'+IC.check+'</span><div class="grow"><div class="t1" style="white-space:normal">November payslips publish on 30 Nov</div><div class="t2">Finance · 25 Nov</div></div></div>') +
+  secLabel('My day') + groupRows(
+    navRow('clock','#0E7490','My attendance','Calendar, history & corrections','my-attendance') +
+    navRow('tasks','#2563C9','Submit daily work report','For 28 Nov','work-report') +
+    navRow('user','#102B25','My profile','Personal & employment details','my-profile'));
+});
+
+/* ---------- 51 My Profile ---------- */
+def('my-profile', 51, 'My Profile', '/employee/profile', 'more', function(){
+  return appbar('My Profile') +
+  '<div style="display:flex;gap:14px;align-items:center;padding:8px 0 4px">'+avatar('Prince Kumar',60)+'<div><h2 style="font-size:21px;font-weight:800;letter-spacing:-.025em">Prince Kumar</h2><p class="page-sub" style="margin-top:2px">Administrator · Founder</p><div style="margin-top:8px">'+badge('Active')+'</div></div></div>' +
+  secLabel('Personal details').replace('sec-label','sec-label" style="margin-top:18px') + kvCard([['Full name','Prince Kumar'],['Personal email','princee090800@gmail.com'],['Phone','+91 77588 41245'],['Blood group','B+'],['Address','Vasai West, Maharashtra']]) +
+  secLabel('Employment') + kvCard([['Employee ID','PG-000'],['Role','Administrator'],['Department','Leadership'],['Work location','Vasai HQ'],['Leave balance','12 casual · 6 sick · 14 earned']]) +
+  '<button class="btn-big btn-line" style="margin-top:14px" data-act="soon">Request a correction</button>';
+});
+
+/* ---------- 52 My Attendance ---------- */
+def('my-attendance', 52, 'My Attendance', '/employee/attendance/history', 'more', function(){
+  var days = [['Fri, 27 Nov','9:04 AM','6:31 PM','Present'],['Thu, 26 Nov','9:12 AM','6:30 PM','Present'],['Wed, 25 Nov','9:31 AM','6:42 PM','Late'],['Tue, 24 Nov','—','—','On leave'],['Mon, 23 Nov','9:02 AM','6:35 PM','Present']];
+  return appbar('My Attendance') +
+  '<div class="tiles" style="margin-top:6px">'+divTile('92%','Present · Nov','22 of 24 days','up')+divTile('2','Corrections','1 approved · 1 pending','warn')+'</div>' +
+  secLabel('History') + groupRows(days.map(function(d){
+    return '<div class="row"><div class="grow"><div class="t1">'+d[0]+'</div><div class="t2">In '+d[1]+' · Out '+d[2]+'</div></div>'+badge(d[3])+'</div>';
+  }).join('')) +
+  '<div class="btn-row" style="margin-top:14px"><button class="btn-big btn-soft" data-nav="att-calendar">Calendar</button><button class="btn-big btn-forest" data-act="raise-corr">Raise Correction</button></div>';
+});
+
+/* ---------- 53 My Tasks ---------- */
+def('my-tasks', 53, 'My Tasks', '/employee/tasks', 'more', function(){
+  var mine = [TASKS[1], TASKS[4], TASKS[6]];
+  return appbar('My Tasks') +
+  '<p class="page-sub">Assigned to you · tap a task for details.</p><div style="height:14px"></div>' +
+  mine.map(function(t){
+    return '<button class="task" data-nav="task-details" data-param="'+TASKS.indexOf(t)+'"><div class="tt">'+t.title+'</div><div class="tm"><span style="'+(t.overdue?'color:var(--red);font-weight:700':'')+'">'+t.due+'</span></div><div class="foot">'+badge(t.status)+priBadge(t.pri)+'<span class="badge grey plain">'+t.proj+'</span></div></button>';
+  }).join('') +
+  '<button class="btn-big btn-line" data-nav="work-report">Submit today\u2019s work report</button>';
+});
+
+/* ---------- 54 My Leave ---------- */
+def('my-leave', 54, 'My Leave', '/employee/leaves', 'more', function(){
+  var mine = LEAVES.filter(function(l){ return l.name==='Prince Kumar'; });
+  return appbar('My Leave', addBtn('leave-apply')) +
+  '<div class="tiles" style="margin-top:6px">'+divTile('12','Casual left','Of 12 / year','up')+divTile('6','Sick left','Of 6 / year','up')+divTile('14','Earned left','Of 15 / year','up')+divTile('3','Taken in 2026','All approved','up')+'</div>' +
+  secLabel('My applications') +
+  (mine.length ? mine.map(function(l){ return '<div class="card" style="padding:14px 16px;margin-bottom:11px"><div style="display:flex;justify-content:space-between;gap:10px"><div style="font-size:14.5px;font-weight:600">'+l.type+' · '+l.dates+'</div>'+badge(l.status)+'</div><p style="font-size:13px;color:var(--ink2);margin-top:7px;line-height:1.5">\u201C'+l.reason+'\u201D</p></div>'; }).join('')
+    : '<div class="empty-note">No applications yet. Tap + to apply for your first leave.</div>') +
+  secLabel('Team holidays') + groupRows(
+    '<div class="row"><span class="row-ic" style="background:#9A6B12">'+IC.cal+'</span><div class="grow"><div class="t1">Christmas Day</div><div class="t2">25 Dec · office closed</div></div></div>' +
+    '<div class="row"><span class="row-ic" style="background:#9A6B12">'+IC.cal+'</span><div class="grow"><div class="t1">New Year\u2019s Day</div><div class="t2">01 Jan 2027 · office closed</div></div></div>');
+});
+
+/* ---------- 55 My Salary ---------- */
+def('my-salary', 55, 'My Salary', '/employee/payroll', 'more', function(){
+  return appbar('My Salary') +
+  '<div class="hero" style="margin-top:8px"><div class="kicker">Net pay · Oct 2026</div><div class="clock" style="font-size:34px">₹75,400</div><div class="hsub">Credited 31 Oct 2026 · HDFC ····4821</div><div class="hero-meta"><div><b>₹85,000</b><span>Gross</span></div><div><b>₹9,600</b><span>Deductions</span></div><div><b>26</b><span>Paid days</span></div></div></div>' +
+  secLabel('Structure') + kvCard([['Basic','₹42,500'],['HRA','₹21,250'],['Special allowance','₹15,250'],['Conveyance + medical','₹6,000'],['PF (employee)','− ₹5,100'],['TDS + PT','− ₹4,500']]) +
+  secLabel('Payroll periods') + groupRows(['November 2026 · in process','October 2026 · paid','September 2026 · paid'].map(function(s,i){
+    return '<button class="row" data-nav="pay-slip-view" data-param="PG-001"><div class="grow"><div class="t1">'+s.split(' · ')[0]+'</div><div class="t2">'+s.split(' · ')[1]+'</div></div>'+(i===0?badge('In Review'):badge('Published'))+IC.chev+'</button>';
+  }).join(''));
+});
+
+/* ---------- 56 My Payslips ---------- */
+def('my-payslips', 56, 'My Payslips', '/employee/payroll/payslips', 'more', function(){
+  var months = [['November 2026','₹75,400','In Review'],['October 2026','₹75,400','Published'],['September 2026','₹74,950','Published'],['August 2026','₹75,400','Published'],['July 2026','₹73,200','Published']];
+  return appbar('My Payslips') +
+  '<p class="page-sub">Published payslips with PDF download.</p><div style="height:14px"></div>' +
+  groupRows(months.map(function(m){
+    return '<div class="row"><span class="row-ic" style="background:#102B25">'+IC.file+'</span><div class="grow"><div class="t1">'+m[0]+'</div><div class="t2">Net '+m[1]+'</div></div>'+badge(m[2])+(m[2]==='Published'?'<button class="pill-btn no" data-act="dl-slip" style="display:flex;align-items:center;gap:5px">'+IC.download+'PDF</button>':'')+'</div>';
+  }).join(''));
+});
+
+/* ---------- 57 My Performance ---------- */
+def('my-performance', 57, 'My Performance', '/employee/performance', 'more', function(){
+  return appbar('My Performance') +
+  '<div class="tiles" style="margin-top:6px">'+divTile('4.0','Last rating','H1 2026','up')+divTile('64%','Goals progress','H2 cycle','up')+'</div>' +
+  secLabel('My goals') + GOALS.slice(0,3).map(function(g){
+    return '<div class="card" style="padding:14px 16px;margin-bottom:11px"><div style="display:flex;justify-content:space-between;gap:10px"><div style="font-size:14.5px;font-weight:600;line-height:1.4">'+g.t+'</div><span class="badge blue plain">'+g.pct+'%</span></div><div class="progress" style="margin-top:10px"><i data-w="'+g.pct+'"></i></div></div>';
+  }).join('') +
+  secLabel('Latest feedback') + '<div class="card" style="padding:16px"><p style="font-size:14px;line-height:1.6;color:var(--ink2)">\u201CStrong ownership of the workforce rollout. Keep the same pace on documentation next cycle.\u201D</p><p style="font-size:12.5px;color:var(--muted);font-weight:600;margin-top:10px">H1 2026 review · acknowledged by you on 20 Jul 2026</p><button class="btn-big btn-soft" style="margin-top:12px;height:46px;font-size:14px" data-act="ack">Acknowledge H2 Review</button></div>' +
+  '<button class="btn-big btn-line" style="margin-top:12px" data-nav="perf-goals">All my goals</button>';
+});
+
+/* ---------- 58 Notifications ---------- */
+def('notifications', 58, 'Notifications', '/notifications', 'more', function(){
+  return appbar('Notifications', '<button class="bar-act" data-act="mark-read" aria-label="Mark all read">'+IC.check+'</button>') +
+  '<div class="group" id="notif-list">' + NOTIFS.map(function(n){
+    return '<div class="row" style="align-items:flex-start"><span class="row-ic" style="background:'+n.c+'">'+IC[n.ic]+'</span><div class="grow"><div class="t1" style="white-space:normal;line-height:1.4">'+n.t+'</div><div class="t2">'+n.s+'</div></div>'+(n.unread?'<span style="width:9px;height:9px;border-radius:50%;background:var(--emerald);flex:none;margin-top:6px"></span>':'')+'</div>';
+  }).join('') + '</div>' +
+  '<button class="btn-big btn-line" style="margin-top:14px" data-nav="set-notifications">Notification preferences</button>';
+});
+
+/* ---------- 59 Help & Support ---------- */
+def('help', 59, 'Help & Support', '/help', 'more', function(){
+  var faqs = [['How do I correct a missed punch?','Open My Attendance → Raise Correction. Your manager reviews it the same day and the register updates instantly.'],['When are payslips published?','Payslips publish on the last working day of the month, after maker–checker approval.'],['Who can see my salary?','Only you, Finance and Admin. Every salary view is recorded in the audit log.'],['How much leave do I get?','12 casual, 6 sick and 15 earned days a year. Earned leave carries forward up to 30 days.']];
+  return appbar('Help & Support') +
+  secLabel('FAQs').replace('sec-label','sec-label" style="margin-top:8px') +
+  faqs.map(function(f){
+    return '<div class="card" style="padding:15px 16px;margin-bottom:11px"><div style="font-size:14.5px;font-weight:600;line-height:1.4">'+f[0]+'</div><p style="font-size:13px;color:var(--ink2);line-height:1.6;margin-top:6px">'+f[1]+'</p></div>';
+  }).join('') +
+  secLabel('Contact support') + groupRows(
+    navRow('mail','#2563C9','Email HR','ananya.gupta@propgrandeur.in','help') +
+    navRow('phone','#1E7F5C','Call HR desk','Mon–Sat · 9 AM – 6 PM','help')) +
+  '<form id="help-form" style="margin-top:16px" novalidate>' +
+  fieldHtml('Report an issue', '<textarea class="inp" id="help-text" placeholder="Describe the problem…"></textarea>') +
+  '<button class="btn-big btn-forest" type="submit">Send to Support</button></form>';
+});
+
+/* ---------- Settings helpers ---------- */
+function tglRow(t1, t2, on, key){
+  return '<div class="row"><div class="grow"><div class="t1">'+t1+'</div>'+(t2?'<div class="t2" style="display:block">'+t2+'</div>':'')+'</div><button class="tgl'+(on?' on':'')+'" data-tgl="'+key+'" aria-label="Toggle '+t1+'"></button></div>';
+}
+
+/* ---------- 60 Company Settings ---------- */
+def('set-company', 60, 'Company Settings', '/admin/settings/company', 'more', function(){
+  return appbar('Company Settings') +
+  '<form id="co-form" novalidate>' +
+  fieldHtml('Company name', inp('co-name','PropGrandeur Realty LLP')) +
+  fieldHtml('Brand name', inp('co-brand','PropGrandeur')) +
+  fieldHtml('Timezone', sel('co-tz', ['Asia/Kolkata (IST)','Asia/Dubai (GST)','UTC'], 'Asia/Kolkata (IST)')) +
+  fieldHtml('Work locations', inp('co-loc','Vasai HQ · Virar Site'), 'Separate multiple locations with ·') +
+  fieldHtml('Registered address', '<textarea class="inp" id="co-addr" style="min-height:56px">Vasai West, Palghar, Maharashtra 401202</textarea>') +
+  '<button class="btn-big btn-emerald" type="submit">Save Company Settings</button></form>';
+});
+
+/* ---------- 61 User Management ---------- */
+def('set-users', 61, 'User Management', '/admin/settings/users', 'more', function(){
+  var users = [['Prince Kumar','admin@propgrandeur.in','Administrator','Active'],['Ananya Gupta','ananya.gupta@propgrandeur.in','HR','Active'],['Sneha Iyer','sneha.iyer@propgrandeur.in','Payroll Maker','Active'],['Kabir Malhotra','kabir.malhotra@propgrandeur.in','Payroll Checker','Active'],['Kavya Nair','kavya.nair@propgrandeur.in','Employee','Active'],['Ishita Rao','ishita.rao@propgrandeur.in','Employee','Inactive']];
+  return appbar('User Management', addBtn('add-employee')) +
+  '<p class="page-sub">Accounts, invitations, status and access.</p><div style="height:14px"></div>' +
+  groupRows(users.map(function(u){
+    return '<div class="row">'+avatar(u[0],38)+'<div class="grow"><div class="t1">'+u[0]+'</div><div class="t2">'+u[1]+'</div></div><span style="text-align:right">'+badge(u[3])+'<div style="font-size:11px;color:var(--muted);font-weight:600;margin-top:3px">'+u[2]+'</div></span></div>';
+  }).join('')) +
+  '<div class="alert amber show" style="margin-top:14px">'+IC.bell+'<span>1 invitation pending — sent to a new joiner on 27 Nov.</span></div>';
+});
+
+/* ---------- 62 Roles & Permissions ---------- */
+def('set-roles', 62, 'Roles & Permissions', '/admin/settings/roles', 'more', function(){
+  var perms = [['View employees',1,1,1,1],['Add / edit employees',1,1,0,0],['Approve leave',1,1,0,0],['View salary details',1,0,1,0],['Run payroll',1,0,1,0],['Approve payroll',1,0,1,0],['Manage roles',1,0,0,0],['View audit logs',1,1,0,0]];
+  function yn(v){ return v ? '<span style="color:var(--emerald);font-weight:700">Yes</span>' : '<span style="color:#C3CBC5">—</span>'; }
+  return appbar('Roles & Permissions') +
+  '<p class="page-sub">Four roles. Payroll uses maker–checker: the maker can never approve their own run.</p><div style="height:14px"></div>' +
+  '<div class="card" style="padding:6px 16px">' +
+  '<div class="kv" style="font-size:11px;letter-spacing:.05em"><span style="flex:1">PERMISSION</span><b style="font-size:11px">ADM</b><b style="font-size:11px">HR</b><b style="font-size:11px">FIN</b><b style="font-size:11px">EMP</b></div>' +
+  perms.map(function(p){ return '<div class="kv"><span style="flex:1;color:var(--ink);font-weight:500">'+p[0]+'</span><b>'+yn(p[1])+'</b><b>'+yn(p[2])+'</b><b>'+yn(p[3])+'</b><b>'+yn(p[4])+'</b></div>'; }).join('') + '</div>' +
+  '<p class="hint" style="font-size:12px;color:var(--muted);font-weight:500;margin-top:10px;line-height:1.5">ADM Admin · HR Human Resources · FIN Finance · EMP Employee</p>' +
+  '<button class="btn-big btn-line" data-act="soon">Create Custom Role</button>';
+});
+
+/* ---------- 63 Working Hours ---------- */
+def('set-hours', 63, 'Working Hours', '/admin/settings/work-hours', 'more', function(){
+  return appbar('Working Hours') +
+  '<form id="wh-form" novalidate>' +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Shift start', inp('wh-start','09:00','','time')) +
+    fieldHtml('Shift end', inp('wh-end','18:30','','time')) +
+  '</div>' +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' +
+    fieldHtml('Grace period', sel('wh-grace', ['10 minutes','15 minutes','30 minutes'], '15 minutes')) +
+    fieldHtml('Break', sel('wh-break', ['30 minutes','45 minutes','1 hour'], '45 minutes')) +
+  '</div>' +
+  fieldHtml('Weekly off', sel('wh-off', ['Sunday','Saturday & Sunday','Friday'], 'Sunday')) +
+  fieldHtml('Half-day threshold', sel('wh-half', ['4 hours','4.5 hours','5 hours'], '4.5 hours')) +
+  secLabel('Shifts') + groupRows(
+    '<div class="row"><div class="grow"><div class="t1">General shift</div><div class="t2">9:00 AM – 6:30 PM · 48 people</div></div>'+badge('Active')+'</div>' +
+    '<div class="row"><div class="grow"><div class="t1">Site shift</div><div class="t2">8:00 AM – 5:00 PM · 4 people (Virar)</div></div>'+badge('Active')+'</div>') +
+  '<button class="btn-big btn-emerald" type="submit" style="margin-top:16px">Save Working Hours</button></form>';
+});
+
+/* ---------- 64 Leave Policy ---------- */
+def('set-leave-policy', 64, 'Leave Policy', '/admin/settings/leave', 'more', function(){
+  return appbar('Leave Policy') +
+  '<p class="page-sub">Leave types, entitlements and approval rules.</p><div style="height:14px"></div>' +
+  [['Casual Leave','12 days / year','Accrues monthly · no carry-forward'],['Sick Leave','6 days / year','Medical note needed beyond 2 days'],['Earned Leave','15 days / year','Carries forward up to 30 days'],['Unpaid Leave','As approved','Salary deducted pro-rata']].map(function(l){
+    return '<div class="card" style="padding:14px 16px;margin-bottom:11px"><div style="display:flex;justify-content:space-between;gap:10px"><div style="font-size:14.5px;font-weight:600">'+l[0]+'</div><span class="badge gold plain">'+l[1]+'</span></div><div style="font-size:12.5px;color:var(--muted);font-weight:500;margin-top:5px">'+l[2]+'</div></div>';
+  }).join('') +
+  secLabel('Approval rules') + groupRows(
+    tglRow('Manager approval required','Every request goes to the reporting manager', true, 'lp1') +
+    tglRow('HR copy on all approvals','HR gets a copy for records', true, 'lp2') +
+    tglRow('Allow half-day leave','Half-day counts as 0.5', false, 'lp3') +
+    tglRow('Block overlapping team leave','Max 2 per team on the same day', false, 'lp4')) +
+  '<button class="btn-big btn-emerald" style="margin-top:16px" data-act="save-generic">Save Policy</button>';
+});
+
+/* ---------- 65 Attendance Settings ---------- */
+def('set-attendance', 65, 'Attendance Settings', '/admin/settings/attendance', 'more', function(){
+  return appbar('Attendance Settings') +
+  '<p class="page-sub">Geofence, correction rules and thresholds.</p><div style="height:14px"></div>' +
+  groupRows(
+    tglRow('Geofence check-in','Only inside office radius', true, 'as1') +
+    tglRow('Allow field check-in','For site & client visits, with manager approval', true, 'as2') +
+    tglRow('Selfie verification','Photo on check-in (optional per policy)', false, 'as3') +
+    tglRow('Auto mark absent','If no check-in by 11:00 AM', true, 'as4')) +
+  '<div style="height:14px"></div>' +
+  '<form id="as-form" novalidate>' +
+  fieldHtml('Geofence radius', sel('as-radius', ['150 m','300 m','500 m'], '300 m')) +
+  fieldHtml('Correction window', sel('as-window', ['Same day','2 days','7 days'], '2 days'), 'Employees can raise corrections within this window.') +
+  fieldHtml('Late threshold', sel('as-late', ['After grace, mark late','3 lates = half day','Both rules'], '3 lates = half day')) +
+  '<button class="btn-big btn-emerald" type="submit">Save Attendance Settings</button></form>';
+});
+
+/* ---------- 66 Payroll Settings ---------- */
+def('set-payroll', 66, 'Payroll Settings', '/admin/settings/payroll', 'more', function(){
+  return appbar('Payroll Settings') +
+  '<form id="ps-form" novalidate>' +
+  fieldHtml('Payroll period', sel('ps-period', ['Calendar month','21st – 20th'], 'Calendar month')) +
+  fieldHtml('Pay day', sel('ps-day', ['Last working day','1st of next month','7th of next month'], 'Last working day')) +
+  fieldHtml('Salary components', inp('ps-comp','Basic · HRA · Special · Conveyance · Medical')) +
+  secLabel('Approvals') + groupRows(
+    tglRow('Maker–checker approval','A second person must approve every run', true, 'ps1') +
+    tglRow('Lock attendance before run','Register freezes when a run starts', true, 'ps2') +
+    tglRow('Email payslips on publish','Along with in-app notification', false, 'ps3')) +
+  '<button class="btn-big btn-emerald" type="submit" style="margin-top:16px">Save Payroll Settings</button></form>';
+});
+
+/* ---------- 67 Notification Settings ---------- */
+def('set-notifications', 67, 'Notification Settings', '/admin/settings/notifications', 'more', function(){
+  return appbar('Notification Settings') +
+  '<p class="page-sub">Email and push preferences for the whole workspace.</p><div style="height:14px"></div>' +
+  secLabel('Push').replace('sec-label','sec-label" style="margin-top:0') + groupRows(
+    tglRow('Leave requests & decisions','For managers and employees', true, 'n1') +
+    tglRow('Task assignments','When a task is created or moved', true, 'n2') +
+    tglRow('Payslip published','On the last working day', true, 'n3') +
+    tglRow('Overdue task reminders','Daily at 9:00 AM', false, 'n4')) +
+  secLabel('Email') + groupRows(
+    tglRow('Daily attendance digest','To Admin & HR at 7:00 PM', true, 'n5') +
+    tglRow('Weekly payroll summary','To Finance every Monday', false, 'n6') +
+    tglRow('Security alerts','New device sign-ins', true, 'n7')) +
+  '<button class="btn-big btn-emerald" style="margin-top:16px" data-act="save-generic">Save Preferences</button>';
+});
+
+/* ---------- 68 Audit Logs ---------- */
+def('set-audit', 68, 'Audit Logs', '/admin/settings/audit-logs', 'more', function(){
+  return appbar('Audit Logs') +
+  '<div class="searchbar" style="margin-top:4px">'+IC.search+'<input type="search" placeholder="Search actions, people…" id="audit-search" /></div>' +
+  '<p class="page-sub" style="margin-top:12px">Searchable history of sensitive actions. Logs cannot be edited or deleted.</p><div style="height:12px"></div>' +
+  '<div id="audit-list">' + AUDIT.map(function(a){
+    return '<div class="card" style="padding:13px 16px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="font-size:14px;font-weight:600;line-height:1.4">'+a.t+'</div><span class="badge grey plain">'+a.tag+'</span></div><div style="font-size:12.5px;color:var(--muted);font-weight:500;margin-top:5px">'+a.who+' · '+a.when+'</div></div>';
+  }).join('') + '</div>';
+});
+
+/* ---------- 69 Security Settings ---------- */
+def('set-security', 69, 'Security Settings', '/admin/settings/security', 'more', function(){
+  return appbar('Security Settings') +
+  groupRows(
+    tglRow('Two-factor authentication','Required for Admin, HR & Finance', true, 's1') +
+    tglRow('Biometric unlock','Face ID / fingerprint in the app', true, 's2') +
+    tglRow('Single device per account','Blocks parallel sessions', false, 's3')) +
+  '<div style="height:14px"></div>' +
+  '<form id="sec-form" novalidate>' +
+  fieldHtml('Password policy', sel('sec-pw', ['Minimum 8 characters','Minimum 10 + symbol','Minimum 12 + symbol'], 'Minimum 8 characters')) +
+  fieldHtml('Session timeout', sel('sec-sess', ['15 minutes idle','30 minutes idle','1 hour idle'], '30 minutes idle')) +
+  '<button class="btn-big btn-emerald" type="submit">Save Security Settings</button></form>' +
+  secLabel('Active sessions') + groupRows(
+    '<div class="row"><span class="row-ic" style="background:#1E7F5C">'+IC.shield+'</span><div class="grow"><div class="t1">This phone</div><div class="t2">Vasai · active now</div></div>'+badge('Verified')+'</div>' +
+    '<div class="row"><span class="row-ic" style="background:#5B6670">'+IC.lock+'</span><div class="grow"><div class="t1">Office desktop</div><div class="t2">Vasai HQ · 2 hrs ago</div></div><button class="pill-btn no" data-act="revoke">Revoke</button></div>') +
+  '<button class="btn-big btn-line" style="margin-top:14px;color:var(--red)" data-act="signout-all">Sign Out Everywhere</button>';
+});
+
+/* ---------- Extra forms (not numbered in the document) ---------- */
+def('add-department', 0, 'New Department', '', 'people', function(){
+  return appbar('New Department') + '<form id="dept-form" novalidate>' +
+  fieldHtml('Department name', inp('nd-name','','e.g. Customer Success')) +
+  fieldHtml('Department head', sel('nd-head', EMP.slice(0,10).map(function(e){ return e.name; }))) +
+  fieldHtml('Monthly budget (₹)', inp('nd-budget','','e.g. 250000','number')) +
+  '<button class="btn-big btn-emerald" type="submit">Create Department</button></form>';
+});
+def('add-designation', 0, 'New Designation', '', 'people', function(){
+  return appbar('New Designation') + '<form id="desig-form" novalidate>' +
+  fieldHtml('Title', inp('nds-title','','e.g. Senior Accountant')) +
+  fieldHtml('Department', sel('nds-dept', DEPTS)) +
+  fieldHtml('Level', sel('nds-level', ['L1','L2','L3','L4','L5'], 'L3')) +
+  '<button class="btn-big btn-emerald" type="submit">Create Designation</button></form>';
+});
+def('add-kpi', 0, 'New KPI', '', 'more', function(){
+  return appbar('New KPI') + '<form id="kpi-form" novalidate>' +
+  fieldHtml('KPI name', inp('nk-name','','e.g. Response time')) +
+  fieldHtml('Applies to', sel('nk-role', ['All roles'].concat(DEPTS))) +
+  fieldHtml('Measured by', inp('nk-measure','','e.g. Avg hours to first reply')) +
+  fieldHtml('Target', inp('nk-target','','e.g. 2 hrs')) +
+  '<button class="btn-big btn-emerald" type="submit">Add KPI</button></form>';
+});
+
+/* ---------- More hub + Screen Directory ---------- */
+def('more', 0, 'More', '', 'more', function(){
+  return '<h1 class="large-title">More</h1><div style="height:14px"></div>' +
+  '<button class="card press" style="width:100%;display:flex;align-items:center;gap:13px;padding:16px;text-align:left" data-nav="my-profile">' + avatar('Prince Kumar',48) +
+  '<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:700;letter-spacing:-.02em">Prince Kumar</span><span style="display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:1px">Administrator · admin@propgrandeur.in</span></span>'+IC.chev+'</button>' +
+  secLabel('All screens') + '<button class="card press" style="width:100%;display:flex;align-items:center;gap:13px;padding:16px;text-align:left" data-nav="directory-all"><span class="row-ic" style="background:var(--forest);width:38px;height:38px;border-radius:11px">'+IC.grid+'</span><span style="flex:1;min-width:0"><span style="display:block;font-size:15.5px;font-weight:700;letter-spacing:-.015em">Screen Directory — all 69</span><span style="display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:1px">Every screen from the design document, numbered</span></span>'+IC.chev+'</button>' +
+  secLabel('Manage') + groupRows(
+    navRow('cal','#E8833A','Leave Dashboard','Summary, approvals & calendar','leave-dashboard') +
+    navRow('wallet','#1E7F5C','Payroll','November cycle · maker–checker','pay-dashboard') +
+    navRow('chart','#2563C9','Performance','H2 cycle · 68% complete','perf-dashboard') +
+    navRow('building','#102B25','Departments','6 departments & heads','departments') +
+    navRow('brief','#6D4FA1','Designations','11 titles · levels L1–L5','designations') +
+    navRow('sitemap','#0E7490','Org Structure','Who reports to whom','org')) +
+  secLabel('My space') + groupRows(
+    navRow('home','#1E7F5C','My Dashboard','Employee self-service home','emp-dashboard') +
+    navRow('user','#102B25','My Profile','Personal & employment details','my-profile') +
+    navRow('clock','#0E7490','My Attendance','History & corrections','my-attendance') +
+    navRow('wallet','#2563C9','My Salary & Payslips','Periods, structure & PDFs','my-salary') +
+    navRow('target','#6D4FA1','My Performance','Goals & feedback','my-performance') +
+    navRow('bell','#E8833A','Notifications','Alerts & history','notifications') +
+    navRow('help','#5B6670','Help & Support','FAQs & issue reporting','help')) +
+  secLabel('Settings') + groupRows(
+    navRow('building','#102B25','Company Settings','Identity, timezone, locations','set-company') +
+    navRow('users','#1E7F5C','User Management','Accounts & invitations','set-users') +
+    navRow('key','#9A6B12','Roles & Permissions','Permission matrix','set-roles') +
+    navRow('clock','#0E7490','Working Hours','Shifts, offs & grace','set-hours') +
+    navRow('cal','#E8833A','Leave Policy','Types & approval rules','set-leave-policy') +
+    navRow('pin','#2563C9','Attendance Settings','Geofence & corrections','set-attendance') +
+    navRow('wallet','#102B25','Payroll Settings','Periods & approvals','set-payroll') +
+    navRow('bell','#6D4FA1','Notification Settings','Email & push preferences','set-notifications') +
+    navRow('file','#5B6670','Audit Logs','Sensitive action history','set-audit') +
+    navRow('shield','#C93A2B','Security','MFA, sessions & passwords','set-security')) +
+  secLabel('Account') + groupRows('<button class="row" data-act="logout"><span class="row-ic" style="background:var(--red)">'+IC.logout+'</span><span class="grow"><span class="t1" style="color:var(--red)">Sign Out</span></span></button>') +
+  '<p class="page-sub" style="text-align:center;margin-top:22px">PropGrandeur Workforce · 69 screens<br />Phone-first for iOS &amp; Android</p>';
+});
+def('directory-all', 0, 'Screen Directory', '', 'more', function(){
+  var html = appbar('Screen Directory') +
+  '<p class="page-sub">All 69 screens from the PropGrandeur Workforce design document — same inventory, designed for the phone. Tap any screen to open it.</p>' +
+  '<div class="searchbar">'+IC.search+'<input id="dir-search" type="search" placeholder="Search screens — try \u201Cpayroll\u201D" value="'+state.dirQuery+'" /></div>' +
+  '<div id="dir-groups">';
+  GROUPS.forEach(function(g){
+    html += secLabel(g.name + ' · ' + g.ids.length) + '<div class="group">' + g.ids.map(function(id){
+      var s = SCREENS[id];
+      return '<button class="row" data-nav="'+id+'"><span class="scr-num">'+String(s.n).padStart(2,'0')+'</span><span class="grow"><span class="t1">'+s.title+'</span><span class="t2 route-tag" style="display:block">'+s.route+'</span></span>'+IC.chev+'</button>';
+    }).join('') + '</div>';
+  });
+  html += '</div>';
+  return html;
+});
+</script>
+<script>
+/* ================= Router ================= */
+var TABS = [['home','Home','home','dashboard'],['people','People','users','directory'],['attend','Attend','clock','att-overview'],['tasks','Tasks','tasks','task-all'],['more','More','grid','more']];
+function currentId(){ return state.stack.length ? state.stack[state.stack.length-1].id : 'dashboard'; }
+function render(){
+  var cur = state.stack[state.stack.length-1];
+  var s = SCREENS[cur.id];
+  $('#view').innerHTML = '<section class="page on">' + s.render(cur.param) + '</section>';
+  $('#scrollArea').scrollTop = 0;
+  state.tab = s.tab || state.tab;
+  renderTabs(); renderFab(); animateProgress();
+}
+function renderTabs(){
+  var cur = SCREENS[currentId()];
+  $('#tabbar').innerHTML = TABS.map(function(t){
+    var badgeN = t[0]==='tasks' ? TASKS.filter(function(x){ return x.overdue; }).length : 0;
+    var on = (cur.tab===t[0]) || (t[0]==='home' && cur.id==='emp-dashboard');
+    return '<button data-tab="'+t[0]+'" class="'+(on?'on':'')+'"><span class="ti">'+IC[t[2]]+'</span>'+t[1]+(badgeN?'<span class="tb-dot">'+badgeN+'</span>':'')+'</button>';
+  }).join('');
+}
+function renderFab(){
+  var fab = $('#fab');
+  var map = { directory:'add-employee', 'task-all':'task-create', 'leave-apps':'leave-apply', departments:'add-department', designations:'add-designation', 'perf-kpis':'add-kpi' };
+  var target = map[currentId()];
+  if (state.os==='android' && target){ fab.classList.add('show'); fab.innerHTML = IC.plus; fab.dataset.nav = target; }
+  else { fab.classList.remove('show'); fab.removeAttribute('data-nav'); }
+}
+function nav(id, param){
+  if (!SCREENS[id]) return;
+  if (id==='login'){ showAuth(); return; }
+  if (id==='forgot' || id==='reset' || id==='activate' || id==='unauthorized'){ state.stack = [{id:id}]; $('#authView').classList.remove('on'); $('#appView').style.display='flex'; render(); return; }
+  var top = state.stack[state.stack.length-1];
+  if (top && top.id===id && top.param===param) return;
+  state.stack.push({id:id, param:param});
+  render();
+}
+function goTab(tabId){
+  var root = TABS.filter(function(t){ return t[0]===tabId; })[0];
+  state.stack = [{id: root[3]}];
+  render();
+}
+function back(){
+  if (state.stack.length > 1){ state.stack.pop(); render(); }
+  else if (['forgot','reset','activate','unauthorized'].indexOf(currentId())>-1){ showAuth(); }
+}
+function showAuth(){
+  state.stack = [];
+  $('#appView').style.display = 'none';
+  $('#authView').classList.add('on');
+}
+function enterApp(){
+  $('#authView').classList.remove('on');
+  $('#appView').style.display = 'flex';
+  state.stack = [{id:'dashboard'}];
+  render();
+}
+
+/* ================= Global click delegation ================= */
+document.addEventListener('click', function(e){
+  var tb = e.target.closest('[data-tab]'); if (tb){ goTab(tb.dataset.tab); return; }
+  var bk = e.target.closest('[data-back]'); if (bk){ back(); return; }
+  var tg = e.target.closest('[data-tgl]'); if (tg){ tg.classList.toggle('on'); toast(tg.classList.contains('on') ? 'Setting turned on' : 'Setting turned off'); return; }
+  var nv = e.target.closest('[data-nav]'); if (nv){ nav(nv.dataset.nav, nv.dataset.param); return; }
+  var ap = e.target.closest('[data-approve]'); if (ap){
+    var l = leaveById(ap.dataset.approve); if (l){ l.status='Approved'; toast(l.name.split(' ')[0]+'\u2019s leave approved'); render(); } return;
+  }
+  var act = e.target.closest('[data-act]'); if (act){ handleAct(act); return; }
+});
+function handleAct(el){
+  var a = el.dataset.act, p = el.dataset.param;
+  if (a==='logout'){ showAuth(); closeSheet(); toast('Signed out — see you soon'); }
+  else if (a==='soon'){ toast('This opens in the full build'); }
+  else if (a==='attach'){ toast('File picker — attach a PDF or image'); }
+  else if (a==='save-generic'){ toast('Settings saved'); }
+  else if (a==='export-emp' || a==='export-att'){ toast('Export started — check your downloads'); }
+  else if (a==='export-pay' || a==='export-perf'){ toast('Report export started'); }
+  else if (a==='dl-slip'){ toast('Payslip PDF downloading…'); }
+  else if (a==='nudge'){ toast('Reminder sent'); }
+  else if (a==='remind'){ toast('Reminders sent to 7 managers'); }
+  else if (a==='ack'){ toast('Review acknowledged'); }
+  else if (a==='revoke'){ toast('Session revoked'); }
+  else if (a==='signout-all'){ confirmSheet('Sign out everywhere?', 'All other sessions will be ended. This phone stays signed in.', 'Sign Out Others', function(){ toast('Other sessions signed out'); }); }
+  else if (a==='msg-emp'){ toast('Opening chat…'); }
+  else if (a==='call-emp'){ toast('Calling…'); }
+  else if (a==='deactivate'){ confirmSheet('Deactivate employee?', 'They lose app access immediately. Their records, attendance and payslips stay saved.', 'Deactivate', function(){ toast('Employee deactivated'); back(); }); }
+  else if (a==='edit-dept'){ toast('Editing '+p); }
+  else if (a==='edit-desig'){ toast('Editing '+p); }
+  else if (a==='lv-adjust'){ toast('Adjust balance for '+p.split(' ')[0]); }
+  else if (a==='raise-corr'){ openSheet('<h3>Raise Correction</h3><p class="sub">Your manager reviews it the same day.</p><div style="height:14px"></div><form id="corr-form" novalidate>'+fieldHtml('Date', inp('cr-date','2026-11-27','','date'))+fieldHtml('What went wrong?', '<textarea class="inp" id="cr-text" placeholder="e.g. Missed check-out — worked till 6:42 PM"></textarea>')+'<button class="btn-big btn-emerald" type="submit">Send Request</button></form>');
+    $('#corr-form').addEventListener('submit', function(ev){ ev.preventDefault(); var t=$('#cr-text'); if(!t.value.trim()){ t.classList.add('err'); return; } closeSheet(); toast('Correction request sent'); });
+  }
+  else if (a==='run-next'){ state.runStep = Math.min(4, state.runStep+1); render(); }
+  else if (a==='run-back'){ state.runStep = Math.max(1, state.runStep-1); render(); }
+  else if (a==='pay-approve'){ confirmSheet('Approve November payroll?', 'Net payable ₹30,09,700 for 52 employees. After approval, payslips can be published.', 'Approve Run', function(){ toast('Payroll approved — ready to publish'); nav('pay-payslips'); }); }
+  else if (a==='pay-return'){ toast('Run returned to maker with a note'); }
+  else if (a==='task-advance'){ var t = TASKS[+p]; var next = {'To Do':'In Progress','In Progress':'Submitted','Submitted':'In Review','In Review':'Completed','Completed':'To Do'}[t.status]; t.status = next; if (next==='Completed') t.overdue = false; toast('Task moved to '+next); render(); }
+  else if (a==='task-return'){ var t2 = TASKS[+p]; t2.status = 'Returned'; toast('Task returned with feedback'); back(); }
+  else if (a==='task-delete'){ confirmSheet('Delete this task?', 'The assignee will be notified. This cannot be undone.', 'Delete Task', function(){ TASKS.splice(+p,1); toast('Task deleted'); state.stack = [{id:'task-all'}]; render(); }); }
+  else if (a==='lv-approve'){ var l2 = leaveById(p); if (l2){ l2.status='Approved'; if (l2.history) l2.history.push(['Approved by Prince Kumar','Just now']); } toast('Leave approved'); state.stack = [{id:'leave-apps'}]; render(); }
+  else if (a==='lv-reject'){ var l3 = leaveById(p); if (l3){ l3.status='Rejected'; if (l3.history) l3.history.push(['Rejected by Prince Kumar','Just now']); } toast('Leave request rejected'); state.stack = [{id:'leave-apps'}]; render(); }
+  else if (a==='lv-clarify'){ var l4 = leaveById(p); if (l4){ l4.status='Clarification'; if (l4.history) l4.history.push(['Clarification requested','Just now']); } toast('Clarification requested'); state.stack = [{id:'leave-apps'}]; render(); }
+  else if (a==='mark-read'){ NOTIFS.forEach(function(n){ n.unread = false; }); render(); toast('All caught up'); }
+}
+
+/* ================= View-level bindings (delegated change/submit) ================= */
+document.addEventListener('input', function(e){
+  if (e.target.id==='emp-search'){ state.query = e.target.value; var l = $('#emp-list'); if (l) l.innerHTML = peopleRows(); var c = $('#emp-count'); if (c) c.textContent = 'Showing filtered results from '+EMP.length+' people'; }
+  if (e.target.id==='dir-search'){ state.dirQuery = e.target.value.toLowerCase(); filterDir(); }
+  if (e.target.id==='slip-search'){ var q = e.target.value.toLowerCase(); $$('#slip-list .row').forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none'; }); }
+  if (e.target.id==='audit-search'){ var q2 = e.target.value.toLowerCase(); $$('#audit-list .card').forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q2)>-1 ? '' : 'none'; }); }
+  if (e.target.id==='rp-pass'){ var v = e.target.value; var score = (v.length>=8?1:0) + (/[0-9]/.test(v)?1:0) + (/[^A-Za-z0-9]/.test(v)?1:0); var barsEls = $$('#rp-str i'); barsEls.forEach(function(b,i){ b.className = i<score ? 'f'+Math.min(3,Math.max(1,score)) : ''; }); }
+});
+function filterDir(){
+  $$('#dir-groups .group').forEach(function(g){
+    var any = false;
+    Array.prototype.forEach.call(g.children, function(r){
+      var show = r.textContent.toLowerCase().indexOf(state.dirQuery)>-1;
+      r.style.display = show ? '' : 'none'; if (show) any = true;
+    });
+    g.style.display = any ? '' : 'none';
+    var lbl = g.previousElementSibling; if (lbl && lbl.classList.contains('sec-label')) lbl.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('click', function(e){
+  var d = e.target.closest('[data-dept]'); if (d){ state.dept = d.dataset.dept; render(); return; }
+  var tf = e.target.closest('[data-tf]'); if (tf){ state.taskFilter = tf.dataset.tf; render(); return; }
+  var bc = e.target.closest('[data-bcol]'); if (bc){ state.boardCol = bc.dataset.bcol; render(); return; }
+  var bm = e.target.closest('[data-bmove]'); if (bm){ var t = TASKS[+bm.dataset.bmove]; var cols = ['To Do','In Progress','Submitted','In Review','Completed']; var nx = cols[Math.min(cols.length-1, cols.indexOf(t.status)+1)]; t.status = nx; if (nx==='Completed') t.overdue = false; toast('Moved to '+nx); render(); return; }
+  var et = e.target.closest('[data-etab]'); if (et){ state.empTab = et.dataset.etab; render(); return; }
+  var rd = e.target.closest('[data-regday]'); if (rd){ state.attDay = rd.dataset.regday; render(); return; }
+  var cd = e.target.closest('[data-calday]'); if (cd){ state.calSel = +cd.dataset.calday; render(); var det = $('#cal-detail'); if (det){ var dow = (6 + state.calSel - 1) % 7; var txt = dow===6 ? 'Weekly off — Sunday' : state.calSel===14 ? 'Casual leave — approved' : state.calSel===21 ? 'Absent — no leave applied' : 'Present · In 9:04 AM · Out 6:31 PM · 9h 27m'; det.innerHTML = '<div class="card" style="padding:14px 16px"><div style="font-size:14.5px;font-weight:700">'+state.calSel+' November 2026</div><div style="font-size:13px;color:var(--muted);font-weight:500;margin-top:3px">'+txt+'</div></div>'; } return; }
+  var co = e.target.closest('[data-corr-ok]'); if (co){ CORRECTIONS[+co.dataset.corrOk].status='Approved'; toast('Correction approved — register updated'); render(); return; }
+  var cn = e.target.closest('[data-corr-no]'); if (cn){ CORRECTIONS[+cn.dataset.corrNo].status='Rejected'; toast('Correction rejected'); render(); return; }
+  var sl = e.target.closest('[data-slip]'); if (sl){ toast('Payslip PDF downloading…'); return; }
+  var st = e.target.closest('[data-star]'); if (st){ var wrap = st.closest('.stars'); var n = +st.dataset.star; Array.prototype.forEach.call(wrap.querySelectorAll('[data-star]'), function(b){ b.style.color = +b.dataset.star<=n ? 'var(--gold)' : '#D5DAD6'; }); return; }
+  var cb = e.target.closest('#checkin-btn'); if (cb){ toggleCheckin(); return; }
+  var ey = e.target.closest('[data-eye]'); if (ey){ var inp2 = document.getElementById(ey.dataset.eye); if (inp2) inp2.type = inp2.type==='password' ? 'text' : 'password'; return; }
+  var pb = e.target.closest('#publish-btn'); if (pb){ state.slipPub = true; SLIPS = SLIPS.map(function(s){ return [s[0], s[1], 'Published']; }); render(); toast('All payslips published — team notified'); return; }
+});
+document.addEventListener('submit', function(e){
+  var f = e.target; var id = f.id;
+  function bad(el, cond){ if (el){ el.classList.toggle('err', !!cond); } return !cond; }
+  if (id==='fp-form'){ e.preventDefault(); if (bad($('#fp-email'), !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#fp-email').value))){ $('#fp-done').classList.add('show'); } }
+  else if (id==='rp-form'){ e.preventDefault(); var ok = $('#rp-pass').value.length>=8 && $('#rp-pass').value===$('#rp-conf').value; $('#rp-err').classList.toggle('show', !ok); bad($('#rp-pass'), $('#rp-pass').value.length<8); if (ok){ $('#view').innerHTML = '<section class="page on">'+appbar('Reset Password')+successBlock('Password updated','Your password has been changed. All other sessions were signed out for safety.')+'<button class="btn-big btn-forest" style="margin-top:18px" data-act="logout">Back to Sign In</button></section>'; } }
+  else if (id==='act-form'){ e.preventDefault(); var ok2 = $('#act-pass').value.length>=8 && $('#act-pass').value===$('#act-conf').value && $('#act-terms').checked; $('#act-err').classList.toggle('show', !ok2); if (ok2){ $('#view').innerHTML = '<section class="page on">'+appbar('Activate Account')+successBlock('Account activated','Welcome to PropGrandeur Workforce, Kavya. Your employee dashboard is ready.')+'<button class="btn-big btn-forest" style="margin-top:18px" data-act="logout">Continue to Sign In</button></section>'; } }
+  else if (id==='add-emp-form'){ e.preventDefault(); var nm=$('#ne-name'), em=$('#ne-email'), rl=$('#ne-role'); var ok3 = bad(nm, nm.value.trim().length<3) & bad(em, !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) & bad(rl, !rl.value.trim()); if (!ok3){ toast('Please fix the highlighted fields'); return; }
+    var newId = 'PG-'+String(EMP.length+1).padStart(3,'0');
+    EMP.unshift({id:newId, name:nm.value.trim(), role:rl.value.trim(), dept:$('#ne-dept').value, status:'Probation', att:'—', join:'01 Dec 2026', phone:$('#ne-phone').value||'+91 —', email:em.value.trim(), loc:$('#ne-loc').value, mgr:$('#ne-mgr').value, type:$('#ne-type').value, blood:'—', addr:'—'});
+    toast(nm.value.trim().split(' ')[0]+' added — invite sent'); nav('emp-profile', newId); }
+  else if (id==='edit-emp-form'){ e.preventDefault(); toast('Employee updated — change logged'); back(); }
+  else if (id==='add-task-form'){ e.preventDefault(); var ti=$('#nt-title'); if (!bad(ti, !ti.value.trim())){ toast('Add a task title first'); return; }
+    TASKS.unshift({id:'TSK-'+(1043+TASKS.length), title:ti.value.trim(), who:$('#nt-who').value, pri:$('#nt-pri').value, due:'02 Dec', status:'To Do', proj:$('#nt-proj').value, desc:$('#nt-desc').value||'—', comments:[]});
+    toast('Task assigned to '+$('#nt-who').value.split(' ')[0]); state.stack = [{id:'task-all'}]; render(); }
+  else if (id==='edit-task-form'){ e.preventDefault(); var t = TASKS[+f.dataset.idx]; t.title = $('#et-title').value; t.desc = $('#et-desc').value; t.who = $('#et-who').value; t.pri = $('#et-pri').value; t.status = $('#et-status').value; toast('Task updated'); back(); }
+  else if (id==='task-comment'){ e.preventDefault(); var ct = $('#tc-text'); if (!ct.value.trim()){ ct.classList.add('err'); return; } toast('Comment posted'); render(); }
+  else if (id==='review-form'){ e.preventDefault(); var t3 = TASKS[+f.dataset.idx]; t3.status='Completed'; t3.overdue=false; toast('Task approved & completed'); state.stack = [{id:'task-all'}]; render(); }
+  else if (id==='lv-form'){ e.preventDefault(); var r=$('#lv-reason'); if (!bad(r, !r.value.trim())){ toast('Add a short reason'); return; }
+    LEAVES.unshift({id:'LV-237', name:'Prince Kumar', type:$('#lv-type').value, dates:'10 – 11 Dec', days:2, reason:r.value.trim(), status:'Pending', balance:'11 days left', applied:'28 Nov', history:[['Applied','28 Nov · just now']]});
+    toast('Leave application submitted'); state.stack = [{id:'my-leave'}]; render(); }
+  else if (id==='wr-form'){ e.preventDefault(); var w=$('#wr-done'); if (!bad(w, !w.value.trim())){ toast('Add today\u2019s work summary'); return; } toast('Work report submitted'); render(); }
+  else if (id==='pr-form'){ e.preventDefault(); var a2=$('#pr-ach'); if (!bad(a2, !a2.value.trim())){ toast('Add key achievements first'); return; } toast('Review submitted for '+$('#pr-emp').value.split(' ')[0]); state.stack = [{id:'perf-dashboard'}]; render(); }
+  else if (id==='help-form'){ e.preventDefault(); var h=$('#help-text'); if (!bad(h, !h.value.trim())){ toast('Describe the issue first'); return; } h.value=''; toast('Sent to support — HR replies within a day'); }
+  else if (id==='dept-form'){ e.preventDefault(); var dn=$('#nd-name'); if (!bad(dn, !dn.value.trim())){ toast('Name the department'); return; } DEPTS.push(dn.value.trim()); toast('Department created'); back(); }
+  else if (id==='desig-form'){ e.preventDefault(); toast('Designation created'); back(); }
+  else if (id==='kpi-form'){ e.preventDefault(); toast('KPI added to templates'); back(); }
+  else if (['co-form','wh-form','as-form','ps-form','sec-form'].indexOf(id)>-1){ e.preventDefault(); toast('Settings saved'); }
+});
+
+/* ================= Check-in ================= */
+function toggleCheckin(){
+  if (!state.checkedIn){
+    state.checkedIn = true; state.checkInAt = new Date();
+    toast('Checked in — have a great day');
+  } else {
+    state.checkedIn = false; state.checkInAt = null;
+    toast('Checked out — shift closed');
+  }
+  render();
+}
+
+/* ================= OS switch ================= */
+function setOS(os){
+  state.os = os;
+  document.body.dataset.os = os;
+  $('#os-ios').classList.toggle('on', os==='ios');
+  $('#os-android').classList.toggle('on', os==='android');
+  $('#bio-label').textContent = os==='ios' ? 'Use Face ID' : 'Use Fingerprint';
+  renderFab();
+}
+$('#os-ios').addEventListener('click', function(){ setOS('ios'); });
+$('#os-android').addEventListener('click', function(){ setOS('android'); });
+
+/* ================= Auth ================= */
+$('#sheet-bg').addEventListener('click', closeSheet);
+$('#eye-btn').addEventListener('click', function(){ var i = $('#login-pass'); i.type = i.type==='password' ? 'text' : 'password'; });
+$('#bio-btn').addEventListener('click', function(){ enterApp(); toast('Welcome back, Prince'); });
+$('#login-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var em = $('#login-email'), pw = $('#login-pass'), ok = true;
+  var badEm = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value);
+  var badPw = pw.value.length < 6;
+  em.classList.toggle('err', badEm); $('#login-email-err').classList.toggle('show', badEm); if (badEm) ok = false;
+  pw.classList.toggle('err', badPw); $('#login-pass-err').classList.toggle('show', badPw); if (badPw) ok = false;
+  $('#login-error').classList.remove('show');
+  if (!ok) return;
+  if (em.value.toLowerCase() !== 'admin@propgrandeur.in'){ $('#login-error').classList.add('show'); return; }
+  var btn = $('#login-btn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Signing in…';
+  setTimeout(function(){ btn.disabled = false; btn.textContent = 'Sign In'; enterApp(); toast('Welcome back, Prince'); }, 650);
+});
+
+/* ================= Clock ================= */
+function tickClock(){
+  var d = new Date();
+  var c = $('#live-clock'); if (c) c.textContent = d.toLocaleTimeString('en-IN',{hour12:false});
+  var sb = $('#sb-time'); if (sb) sb.textContent = d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?[ap]m/i,'');
+  var g = $('#greet-line'); if (g){ var h = d.getHours(); g.textContent = h<12 ? 'Good morning' : h<17 ? 'Good afternoon' : 'Good evening'; }
+  if (state.checkedIn && state.checkInAt){
+    var wt = $('#worked-today');
+    if (wt){ var mins = Math.max(0, Math.round((d - state.checkInAt)/60000)); wt.textContent = Math.floor(mins/60)+'h '+(mins%60)+'m'; }
+  }
+  setTimeout(tickClock, 1000);
+}
+/* week chart bars injected after dashboard render */
+var _render = render;
+render = function(){
+  _render();
+  var wc = $('#week-chart');
+  if (wc){
+    var data = [['Mon',44],['Tue',47],['Wed',45],['Thu',49],['Fri',46]];
+    wc.innerHTML = data.map(function(dd,i){ return '<div class="col"><span class="dv">'+dd[1]+'</span><div class="bar" data-h="'+Math.round(dd[1]/52*62)+'" style="opacity:'+(0.45+i*0.13)+'"></div><span class="dl">'+dd[0]+'</span></div>'; }).join('');
+    animateProgress();
+  }
+};
+tickClock();
+</script>
+</body>
+</html>
